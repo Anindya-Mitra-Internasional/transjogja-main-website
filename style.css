@@ -101,13 +101,10 @@ nav a {padding:11px clamp(8px,1.05vw,16px);border-radius:24px;white-space:nowrap
   flex:none;display:inline-grid;place-items:center;min-width:50px;height:48px;border-radius:14px;font-size:20px;
   font-weight:800;letter-spacing:-.02em
 }
-em,.source {display:block;font-style:normal;font-weight:500;color:var(--muted);line-height:1.6}
+em {display:block;font-style:normal;font-weight:500;color:var(--muted);line-height:1.6}
 em {font-size:13px;margin-top:4px;letter-spacing:0}
 .more {display:flex;margin:26px auto 0;font-size:14px;border:1px solid var(--line);padding:12px 22px;border-radius:32px}
 .more[aria-expanded=true] svg,.trial[open] summary svg {rotate:180deg}
-.source {margin-top:24px;font-size:13px}
-#jalur>.source {text-align:center}
-.source a {color:var(--heading);font-weight:800}
 
 /* Detail di bawah daftar, dengan nomor jalur tetap terlihat saat berpindah. */
 #detail {margin-top:36px;background:var(--surface);border-radius:26px;border:1px solid var(--line);animation:open .35s ease-out}
@@ -150,7 +147,7 @@ aside p {margin:14px 0}
 
 /* Perubahan warna menjaga posisi teks dan area klik tetap sama. */
 summary {border-radius:14px;padding-inline:12px}
-.inline,.source a,.stop-link,.trial a {border-radius:6px}
+.inline,.stop-link,.trial a {border-radius:6px}
 nav a:focus-visible {background:var(--heading);color:var(--inverse)}
 @media(hover:hover) {
   nav a:hover,.icon-btn:hover,.more:hover,.switches button:hover {
@@ -164,7 +161,7 @@ nav a:focus-visible {background:var(--heading);color:var(--inverse)}
     border-color:var(--route);
   }
   details summary:hover {background:var(--highlight)}
-  :is(.source a,.stop-link,.trial a,.inline):hover {
+  :is(.stop-link,.trial a,.inline):hover {
     background:var(--gold);color:#102f25;box-shadow:0 0 0 4px var(--gold)
   }
   .stop-link:hover svg {color:inherit}
