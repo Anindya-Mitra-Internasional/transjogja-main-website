@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Scenery } from './Scenery'
 import { Journey } from './Journey'
 import { Brand, Icon } from './Icons'
-import { Fares, Guide, Application, News, Help, Footer, Trial } from './ServiceInfo'
+import { Fares, Guide, Application, News, Help, Footer, Trial, Panel } from './ServiceInfo'
 import './style.css'
 import './scene.css'
 import './service.css'
@@ -39,17 +39,29 @@ function ThemeSwitch() {
   </button>
 }
 
+const profile = [
+  ['profil', 'Profil Perusahaan'], ['sejarah', 'Sejarah'],
+  ['kepemilikan', 'Kepemilikan Saham'], ['visi', 'Visi, Misi, dan Nilai'],
+  ['tata-kelola', 'Tata Kelola Perusahaan'], ['sosial', 'Tanggung Jawab Sosial'],
+  ['manajemen', 'Manajemen'],
+]
 const tabs = [
-  ['tarif', 'Tarif'], ['panduan', 'Panduan'], ['aplikasi', 'Aplikasi'],
-  ['jalur', 'Jalur & halte'], ['berita', 'Berita'],
-  ['kerja-sama', 'Kerja Sama'], ['career', 'Career'], ['bantuan', 'Bantuan'],
+  ['beranda', 'Beranda'],
+  ['layanan', 'Layanan', [
+    ['tarif', 'Tarif'], ['panduan', 'Panduan'], ['aplikasi', 'Aplikasi'], ['bantuan', 'Bantuan'],
+  ]],
+  ['jalur', 'Rute'], ['berita', 'Berita'], ['keberlanjutan', 'Keberlanjutan'],
+  ['komersial', 'Komersial'], ['tentang', 'Tentang', [...profile, ['career', 'Career']]],
 ]
 
 function Header() {
-  const [active, setActive] = useState(null)
+  const [active, setActive] = useState('beranda')
+  const [open, setOpen] = useState(false)
+  const [menu, setMenu] = useState(null)
+  const trigger = useRef(null)
 
   useEffect(() => {
-    const sections = tabs.map(([id]) => document.getElementById(id))
+    const sections = Array.from(document.querySelectorAll('main > section[id]'))
     const header = document.querySelector('header')
     function update() {
       const line = header.offsetHeight + Math.min(120, innerHeight * 0.15)
@@ -77,28 +89,43 @@ function Header() {
     }
   }, [])
 
-  const [open, setOpen] = useState(false)
-  const trigger = useRef(null)
+  function closeMenus() {
+    setMenu(null)
+    setOpen(false)
+  }
+
+  function link([id, label]) {
+    return <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}
+      onClick={() => {
+        const target = document.getElementById(id)
+        if (target instanceof HTMLDetailsElement) target.open = true
+      }}>{label}</a>
+  }
 
   useEffect(() => {
-    if (!open) return
+    if (!open && !menu) return
     function dismiss(event) {
-      if (!event.target.closest('.menu-btn, #navigation')) setOpen(false)
+      if (!event.target.closest('.menu-btn, #navigation')) closeMenus()
+      else if (!event.target.closest('.nav-group')) setMenu(null)
     }
     document.addEventListener('click', dismiss)
     return () => document.removeEventListener('click', dismiss)
-  }, [open])
+  }, [open, menu])
 
   function closeOnEscape(event) {
-    if (event.key === 'Escape' && open) {
+    if (event.key !== 'Escape') return
+    if (menu) {
+      document.getElementById('toggle-' + menu).focus()
+      setMenu(null)
+    } else if (open) {
       setOpen(false)
       trigger.current.focus()
     }
   }
 
   return <header onKeyDown={closeOnEscape}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
-    <div className="navbar" onClick={event => { if (event.target.closest('a')) setOpen(false) }}>
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeMenus() }}>
+    <div className="navbar" onClick={event => { if (event.target.closest('a')) closeMenus() }}>
       <Brand />
       <div className="actions">
         <ThemeSwitch />
@@ -106,14 +133,24 @@ function Header() {
           <Icon name="map" size={18} /> Peta jaringan
         </a>
         <button ref={trigger} className="icon-btn menu-btn" aria-label="Menu navigasi" aria-expanded={open}
-          aria-controls="navigation" onClick={() => setOpen(!open)}>
+          aria-controls="navigation" onClick={() => open ? closeMenus() : setOpen(true)}>
           <Icon name={open ? 'close' : 'menu'} />
         </button>
       </div>
       <nav id="navigation" className={open ? 'open' : ''} aria-label="Menu utama">
-        {tabs.map(([id, label]) =>
-          <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>
-        )}
+        {tabs.map(([id, label, children]) => children
+          ? <div key={id} className="nav-group"
+              onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setMenu(null) }}>
+              <button id={'toggle-' + id} aria-expanded={menu === id} aria-controls={'links-' + id}
+                aria-current={active === id || children.some(([key]) => key === active) ? 'location' : undefined}
+                onClick={() => setMenu(menu === id ? null : id)}>
+                {label} <Icon name="expand" size={15} />
+              </button>
+              <div id={'links-' + id} className="submenu" inert={menu !== id}>
+                <div>{children.map(link)}</div>
+              </div>
+            </div>
+          : link([id, label]))}
         <a className="mobile-map" href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">
           <Icon name="map" size={18} /> Peta jaringan
         </a>
@@ -164,14 +201,32 @@ function App() {
         <Trial />
       </Journey>
       <News />
-      <section id="kerja-sama">
-        <div className="wrap split">
-          <h2>Kerja Sama</h2>
+      <section id="keberlanjutan">
+        <div className="wrap split notice">
+          <h2>Keberlanjutan</h2>
+          <p>Informasi program keberlanjutan akan tersedia di sini.</p>
+        </div>
+      </section>
+      <section id="komersial">
+        <div className="wrap split notice">
+          <h2 id="kerja-sama">Komersial</h2>
           <p>Informasi kerja sama branding Trans Jogja akan tersedia di sini.</p>
         </div>
       </section>
-      <section id="career">
+      <section id="tentang">
         <div className="wrap split">
+          <h2>Tentang Trans Jogja</h2>
+          <div className="panels">
+            {profile.map(([id, label]) =>
+              <Panel key={id} id={id} title={label}>
+                <p>Informasi belum tersedia.</p>
+              </Panel>
+            )}
+          </div>
+        </div>
+      </section>
+      <section id="career">
+        <div className="wrap split notice">
           <h2>Career</h2>
           <p>Belum ada informasi lowongan kerja.</p>
         </div>

@@ -31,7 +31,7 @@ export function Trial() {
   </details>
 }
 
-function Panel({ title, icon, id, children }) {
+export function Panel({ title, icon, id, children }) {
   return <details id={id} className="panel">
     <summary>
       {icon && <Icon name={icon} size={23} />}

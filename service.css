@@ -97,8 +97,11 @@
 }
 .app-scene img {position:absolute;right:50%;translate:50% 0;bottom:0;height:95%;width:auto}
 .app-scene img + img {left:8%;width:65%;height:auto;translate:0 4.88636%;bottom:9.5%}
-#berita {background:var(--tint)}
-#berita .split {padding-block:clamp(48px,5vw,80px)}
+#berita,#komersial,#career {background:var(--tint)}
+#berita .split,.notice {padding-block:clamp(48px,5vw,80px)}
+.notice {align-items:center}
+.notice h2 + p {margin:0}
+#tentang details {scroll-margin-top:12px}
 #berita .inline {margin-top:16px;min-height:44px;padding:9px 16px;border-radius:24px;color:var(--inverse);background:var(--heading)}
 #berita article + article {border-top:1px solid var(--line);margin-top:24px;padding-top:24px}
 #berita time {font-size:14px;color:var(--muted)}
@@ -164,5 +167,3 @@ footer p {color:#d0e0d8;line-height:1.8}
 @media(prefers-reduced-motion:reduce) {
   .fan img,.panel summary svg:last-child {transition:none}
 }
-#kerja-sama .split,#career .split {align-items:center;padding-block:clamp(48px,5vw,80px)}
-#career {background:var(--tint)}
