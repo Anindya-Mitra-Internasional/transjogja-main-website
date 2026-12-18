@@ -1,6 +1,15 @@
 import React from 'react'
 
 const paths = {
+  phone: 'M7 3H4a2 2 0 0 0-2 2c.5 9 8 16.5 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a16 16 0 0 1-7-7l2-2Z',
+  mail: 'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Zm-2 2 10 7 10-7',
+  message: 'M5 3h14q3 0 3 3v10q0 3-3 3H8l-6 3V6q0-3 3-3Zm2 6h10M7 13h6',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2Q4 12 12 22Q20 12 12 2Z',
+  bag: 'M6 8h12q2 0 2 2v9q0 2-2 2H6q-2 0-2-2v-9q0-2 2-2Zm3 0V5q0-2 2-2h2q2 0 2 2v3M9 12v5m6-5v5',
+  device: 'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2Zm4 16h2',
+  ticket: 'M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6ZM15 5v2m0 4v2m0 4v2',
+  rules: 'M8 5H5v16h14V5h-3M8 3h8v4H8Zm1 9h6m-6 4h6',
+
   sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
   moon: 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
   arrow: 'M4 12h16m-7-7 7 7-7 7',
@@ -33,7 +42,7 @@ export function Brand() {
 }
 
 export function Badge({ route }) {
-  return <b className="badge" style={{ background: route.color, color: route.darkLabel ? '#101915' : '#fff' }}>
+  return <b className="badge" style={{ background: route.color, color: route.darkLabel ? '#08110d' : '#fff' }}>
     {route.id}
   </b>
 }

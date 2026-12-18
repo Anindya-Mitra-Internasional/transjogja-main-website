@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5400 600" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="5400" height="600" viewBox="0 0 5400 600"
+     preserveAspectRatio="xMidYMax meet" overflow="hidden" role="img" aria-labelledby="panorama-title">
+<title id="panorama-title">Panorama Yogyakarta dari Candi Prambanan, Jalan Malioboro hingga Tugu Jogja</title>
 <defs>
   <linearGradient id="road" x2="0" y2="1">
     <stop stop-color="#445654"/><stop offset=".24" stop-color="#384649"/><stop offset="1" stop-color="#1c2c37"/>
@@ -26,17 +29,17 @@
     <path stroke="#27323b" stroke-width="5" d="M-78-8H78M-74-27H74"/>
     <path stroke="#d89660" stroke-width="2" d="M-77-11H-23M-74-30H-12"/>
     <path stroke="#3b3837" stroke-width="9" stroke-dasharray="5 7" d="M-68-18H70"/>
-    <use href="#finial" x="-67" y="-29"/><use href="#finial" x="67" y="-29"/>
-    <use href="#finial" x="-45" y="-29"/><use href="#finial" x="45" y="-29"/>
+    <use xlink:href="#finial" x="-67" y="-29"/><use xlink:href="#finial" x="67" y="-29"/>
+    <use xlink:href="#finial" x="-45" y="-29"/><use xlink:href="#finial" x="45" y="-29"/>
   </g>
   <g id="temple">
-    <use href="#finial" transform="translate(0 -302) scale(1.58 2.05)"/>
+    <use xlink:href="#finial" transform="translate(0 -302) scale(1.58 2.05)"/>
     <path fill="url(#stone)" d="M-103-85V-172L-8-334H8L103-172V-85Z"/>
-    <use href="#ledge" transform="translate(0 -291) scale(.38 .78)"/>
-    <use href="#ledge" transform="translate(0 -261) scale(.54 .87)"/>
-    <use href="#ledge" transform="translate(0 -226) scale(.72 .98)"/>
-    <use href="#ledge" transform="translate(0 -187) scale(.91 1.09)"/>
-    <use href="#ledge" transform="translate(0 -144) scale(1.2 1.22)"/>
+    <use xlink:href="#ledge" transform="translate(0 -291) scale(.38 .78)"/>
+    <use xlink:href="#ledge" transform="translate(0 -261) scale(.54 .87)"/>
+    <use xlink:href="#ledge" transform="translate(0 -226) scale(.72 .98)"/>
+    <use xlink:href="#ledge" transform="translate(0 -187) scale(.91 1.09)"/>
+    <use xlink:href="#ledge" transform="translate(0 -144) scale(1.2 1.22)"/>
     <path fill="url(#stone)" d="M-107 0v-31l13-23v-90H94v90l13 23V0Z"/>
     <path stroke="#37333a" stroke-width="10" d="M-98-137H98M-106-51H106M-124-24H124"/>
     <path fill="#3b3332" stroke="#975e42" stroke-width="3" d="M-76-69v-42l15-15 15 15v42ZM48-69v-42l15-15 15 15v42Z"/>
@@ -84,9 +87,9 @@
     <path d="M0-190h230V0H0Z" fill="currentColor"/>
     <path fill="#986a54" opacity=".34" d="M0-190H230V-173H33V-84H0Z"/>
     <path stroke="#996945" stroke-width="6" d="M0-189H230M0-163H230"/>
-    <use href="#window" x="18" y="-98"/><use href="#window" x="70" y="-98"/>
-    <use href="#window" x="122" y="-98"/><use href="#window" x="174" y="-98"/>
-    <use href="#arcade" x="0" y="0"/>
+    <use xlink:href="#window" x="18" y="-98"/><use xlink:href="#window" x="70" y="-98"/>
+    <use xlink:href="#window" x="122" y="-98"/><use xlink:href="#window" x="174" y="-98"/>
+    <use xlink:href="#arcade" x="0" y="0"/>
     <path stroke="#f9dda5" stroke-width="25" d="M0-74H230"/>
     <path stroke="#b95037" stroke-dasharray="15 15" stroke-width="25" d="M0-74H230"/>
   </g>
@@ -98,7 +101,7 @@
     <path stroke="#fff5d1" stroke-width="80" stroke-dasharray="7 26" d="M13-128H230"/>
     <circle cx="115" cy="-211" r="22" fill="#feeac2" stroke="#915742" stroke-width="4"/>
     <path stroke="#183c3c" stroke-width="2" d="M115-224v13l12 5" fill="none"/>
-    <use href="#arcade" x="0" y="0"/>
+    <use xlink:href="#arcade" x="0" y="0"/>
     <path stroke="#784635" stroke-width="16" d="M0-80H230"/>
   </g>
   <g id="lamp" stroke="#133c34" stroke-width="6" fill="none">
@@ -138,115 +141,158 @@
     <circle cx="8" cy="-77" r="10" fill="#754133"/>
     <path fill="#f1c545" d="M-21-51L-6-73L7-69L19-54L8-56L3-61L-6-46ZM-3-79Q0-98 23-79Z"/>
   </g>
+
+  <pattern id="outskirts" x="0" y="0" width="1800" height="600" patternUnits="userSpaceOnUse">
+    <path fill="#406b60" d="M0 413H1800V470H0Z"/>
+    <g transform="translate(0 469)">
+      <use xlink:href="#shop" color="#efd095" transform="translate(0 0) scale(0.93)"/>
+      <use xlink:href="#shop" color="#da8859" transform="translate(213 8) scale(0.91)"/>
+      <use xlink:href="#hotel" color="#a5b79c" transform="translate(422 0) scale(1)"/>
+      <use xlink:href="#shop" color="#ffe4bf" transform="translate(652 0) scale(1.1)"/>
+      <use xlink:href="#shop" color="#faaf78" transform="translate(905 4) scale(0.9)"/>
+      <use xlink:href="#shop" color="#a4cabb" transform="translate(1112 10) scale(0.83)"/>
+      <use xlink:href="#shop" color="#f9dfaa" transform="translate(1302 0) scale(1.1)"/>
+      <use xlink:href="#shop" color="#e89b66" transform="translate(1554 7) scale(1.07)"/>
+    </g>
+    <path fill="#ddbc89" d="M0 455H1800V470H0Z"/>
+    <path stroke="#a38266" stroke-width="3" d="M0 460H1800"/>
+    <g transform="translate(0 470)">
+      <use xlink:href="#tree" transform="translate(235 0) scale(.88)"/>
+      <use xlink:href="#palm" transform="translate(399 0) scale(.9)"/>
+      <use xlink:href="#tree" transform="translate(651 0) scale(.72)"/>
+      <use xlink:href="#tree" transform="translate(847 0) scale(1.28)"/>
+      <use xlink:href="#tree" transform="translate(1021 0) scale(.87)"/>
+      <use xlink:href="#garden" x="680"/>
+      <use xlink:href="#palm" transform="translate(1204 0) scale(-.81 .81)"/>
+      <use xlink:href="#tree" transform="translate(1345 0) scale(.79)"/>
+      <use xlink:href="#tree" transform="translate(1632 0) scale(1.13)"/>
+      <use xlink:href="#bench" x="283"/><use xlink:href="#bench" x="1196"/>
+      <use xlink:href="#walker" x="478" color="#fae387"/>
+      <use xlink:href="#stroller" x="725" color="#db874a"/>
+      <use xlink:href="#cyclist" x="1098"/>
+      <use xlink:href="#walker" x="1505" color="#fffce4"/>
+      <use xlink:href="#lamp" transform="translate(184 1) scale(.86)"/>
+      <use xlink:href="#lamp" transform="translate(598 1) scale(.86)"/>
+      <use xlink:href="#lamp" transform="translate(1052 1) scale(.86)"/>
+      <use xlink:href="#lamp" transform="translate(1416 1) scale(.86)"/>
+    </g>
+  </pattern>
 </defs>
+<!-- On extra-wide displays only the street continues past the two outer trees. -->
+<path fill="url(#outskirts)" d="M-10800 0H0V471H-10800ZM5400 0H16200V471H5400Z"/>
 <path fill="#406b60" d="M0 413H5400V490H0Z"/>
-<g transform="translate(1320 450)">
-  <use href="#temple" transform="translate(-253 0) scale(.46)" opacity=".82"/>
-  <use href="#temple" transform="translate(279 0) scale(.43)" opacity=".82"/>
-  <use href="#temple" transform="translate(-163 0) scale(.69)"/>
-  <use href="#temple" transform="translate(176 0) scale(.76)"/>
-  <use href="#temple"/>
+<g id="prambanan" transform="translate(1320 450)">
+  <use xlink:href="#temple" transform="translate(-253 0) scale(.46)" opacity=".82"/>
+  <use xlink:href="#temple" transform="translate(279 0) scale(.43)" opacity=".82"/>
+  <use xlink:href="#temple" transform="translate(-163 0) scale(.69)"/>
+  <use xlink:href="#temple" transform="translate(176 0) scale(.76)"/>
+  <use xlink:href="#temple"/>
 </g>
 
 <!-- The gaps between groups of facades keep landmarks unobstructed. -->
-<g transform="translate(0 469)">
-  <use href="#shop" color="#d98b54" transform="translate(0 0) scale(1 .86)"/>
-  <use href="#hotel" color="#e9b876" transform="translate(230 0) scale(1 .68)"/>
-  <use href="#shop" color="#f9dfaa" transform="translate(460 0) scale(1 .78)"/>
-  <use href="#shop" color="#a4cabb" transform="translate(690 0) scale(1.38 .57)"/>
-  <use href="#shop" color="#ef9354" transform="translate(1610 0) scale(1 .73)"/>
-  <use href="#shop" color="#fdebc9" transform="translate(1840 0) scale(1 1.12)"/>
-  <use href="#shop" color="#d78958" transform="translate(2070 0) scale(1 1.21)"/>
-  <use href="#shop" color="#f9dfaa" transform="translate(2300 0) scale(1 .85)"/>
-  <use href="#hotel" color="#91b5a9" transform="translate(2530 0) scale(1.4 1.34)"/>
-  <use href="#shop" color="#f9dfaa" transform="translate(2852 0) scale(1 1.13)"/>
-  <use href="#shop" color="#ee9b6a" transform="translate(3082 0) scale(1 .92)"/>
-  <use href="#shop" color="#ffe4bf" transform="translate(3312 0) scale(1.43 1.26)"/>
-  <use href="#shop" color="#cf8253" transform="translate(3640 0) scale(1.1 .68)"/>
-  <use href="#shop" color="#a4cabb" transform="translate(3893 0) scale(1.2 .87)"/>
-  <use href="#shop" color="#f9dfaa" transform="translate(4169 0) scale(1 .76)"/>
-  <use href="#shop" color="#fff1da" transform="translate(4600 0) scale(1 .68)"/>
-  <use href="#shop" color="#fad09b" transform="translate(4830 0) scale(1.48 .89)"/>
-  <use href="#shop" color="#f9dfaa" transform="translate(5170 0) scale(1 .81)"/>
+<g id="facades" transform="translate(0 469)">
+  <use xlink:href="#shop" color="#d98b54" transform="translate(0 12) scale(1)"/>
+  <use xlink:href="#hotel" color="#e9b876" transform="translate(230 16) scale(1)"/>
+  <use xlink:href="#shop" color="#f9dfaa" transform="translate(460 8) scale(1)"/>
+  <use xlink:href="#shop" color="#a4cabb" transform="translate(690 8) scale(0.7)"/>
+  <use xlink:href="#shop" color="#ef9354" transform="translate(851 8) scale(0.7)"/>
+  <use xlink:href="#shop" color="#ef9354" transform="translate(1610 10) scale(0.91)"/>
+  <use xlink:href="#shop" color="#fdebc9" transform="translate(1819 7) scale(1.09)"/>
+  <use xlink:href="#shop" color="#d78958" transform="translate(2069 0) scale(1.11)"/>
+  <use xlink:href="#shop" color="#f9dfaa" transform="translate(2324 12) scale(0.9)"/>
+  <use xlink:href="#hotel" color="#91b5a9" transform="translate(2530 6) scale(1.4)"/>
+  <use xlink:href="#shop" color="#f9dfaa" transform="translate(2852 4) scale(1.08)"/>
+  <use xlink:href="#shop" color="#ee9b6a" transform="translate(3100 8) scale(0.93)"/>
+  <use xlink:href="#shop" color="#ffe4bf" transform="translate(3313 0) scale(1.27)"/>
+  <use xlink:href="#shop" color="#cf8253" transform="translate(3605 8) scale(0.9)"/>
+  <use xlink:href="#shop" color="#a4cabb" transform="translate(3811 4) scale(1)"/>
+  <use xlink:href="#shop" color="#f9dfaa" transform="translate(4040 6) scale(0.8)"/>
+  <use xlink:href="#shop" color="#f0b66c" transform="translate(4223 6) scale(0.75)"/>
+  <use xlink:href="#shop" color="#fff1da" transform="translate(4600 10) scale(0.82)"/>
+  <use xlink:href="#shop" color="#fad09b" transform="translate(4788 4) scale(0.97)"/>
+  <use xlink:href="#shop" color="#f9dfaa" transform="translate(5011 8) scale(0.87)"/>
+  <use xlink:href="#shop" color="#f7cf98" transform="translate(5210 4) scale(0.83)"/>
 </g>
 <path fill="#ddbc89" d="M0 455H5400V482H0Z"/>
 <path stroke="#a38266" stroke-width="3" d="M0 460H5400"/>
-<g transform="translate(4500 42)" stroke="#604e3c" stroke-width="3" fill="#fff8df">
+<g id="tugu" transform="translate(4500 42)" stroke="#604e3c" stroke-width="3" fill="#fff8df">
 <path fill="#ce891c" d="M0 0L11 70H-11Z"/><path d="M-17 71H17L27 219H-27Z M-48 219H48L35 241V319L62 344V440H-62V344L-35 319V241Z"/>
 <path fill="#e5a032" d="M-23 69H23V82H-23Z M-48 219H48V231H-48Z M-43 315H43V326H-43Z M0 246L20 276 0 306-20 276Z M-70 354H70V366H-70Z"/>
 <path fill="#c7c9bb" stroke="none" d="M4 84H15L25 217H12ZM22 242H33V313H22ZM26 369H60V427H26Z"/>
 <path fill="#43505a" d="M0 262l10 14-10 14-10-14Z"/><path fill="#ffefbb" d="M-89 414H89V440H-89Z"/></g>
 
 <g transform="translate(0 470)">
-  <use href="#tree" transform="translate(31 0) scale(1.36)"/>
-  <use href="#palm" transform="translate(176 0) scale(.92)"/>
-  <use href="#tree" transform="translate(275 0) scale(.74)"/>
-  <use href="#tree" transform="translate(438 0) scale(.92)"/>
-  <use href="#tree" transform="translate(711 0) scale(.71)"/>
-  <use href="#tree" transform="translate(910 0) scale(1.11 .96)"/>
-  <use href="#palm" transform="translate(977 0) scale(.77)"/>
-  <use href="#tree" transform="translate(1021 0) scale(.74)"/>
-  <use href="#tree" transform="translate(1653 0) scale(.93)"/>
-  <use href="#palm" transform="translate(1755 0) scale(-.88 .95)"/>
-  <use href="#tree" transform="translate(1810 0) scale(1.16)"/>
-  <use href="#garden" x="62"/><use href="#garden" x="887"/>
-  <use href="#garden" x="1280"/><use href="#garden" x="1657"/>
-  <use href="#tree" transform="translate(1970 0) scale(.85 1.14)"/>
-  <use href="#tree" transform="translate(2270 0) scale(-.86 1.12)"/>
-  <use href="#tree" transform="translate(2410 0) scale(.78)"/>
-  <use href="#tree" transform="translate(3025 0) scale(.92)"/>
-  <use href="#tree" transform="translate(3184 0) scale(-.8 1.32)"/>
-  <use href="#tree" transform="translate(3320 0) scale(.83)"/>
-  <use href="#tree" transform="translate(3712 0) scale(1.25)"/>
-  <use href="#palm" transform="translate(3830 0) scale(.94)"/>
-  <use href="#tree" transform="translate(3941 0) scale(-1.4 .97)"/>
-  <use href="#tree" transform="translate(4190 0) scale(.81)"/>
-  <use href="#tree" transform="translate(4679 0) scale(-.83 .64)"/>
-  <use href="#tree" transform="translate(4780 0) scale(.85 1)"/>
-  <use href="#palm" transform="translate(4953 0) scale(-.91 .91)"/>
-  <use href="#tree" transform="translate(5110 0) scale(1.08)"/>
-  <use href="#tree" transform="translate(5392 0) scale(-1.13 1.37)"/>
-  <use href="#garden" x="3602"/><use href="#garden" x="4961"/>
-  <use href="#bench" x="212"/><use href="#bench" x="702"/>
-  <use href="#bench" x="2149"/><use href="#bench" x="2450"/>
-  <use href="#bench" x="2920"/><use href="#bench" x="3180"/>
-  <use href="#bench" x="4060"/><use href="#bench" x="4710"/>
-  <use href="#walker" x="391" color="#fae387"/>
-  <use href="#walker" x="854" color="#fffce4"/>
-  <use href="#stroller" x="1510" color="#f4ae47"/>
-  <use href="#stroller" x="2115" color="#fbd858"/>
-  <use href="#walker" x="2332" color="#ecc395"/>
-  <use href="#stroller" x="2583" color="#2b6d68"/>
-  <use href="#walker" x="2617" color="#db874a"/>
-  <use href="#stroller" transform="translate(3072 0) scale(-.97 .97)" color="#fff6d9"/>
-  <use href="#walker" transform="translate(3470 0) scale(-1 1)" color="#e9cc8d"/>
-  <use href="#stroller" x="4054" color="#cf653a"/>
-  <use href="#stroller" x="4874" color="#26836d"/>
-  <use href="#cyclist" x="105"/>
-  <use href="#cyclist" x="1752"/>
-  <use href="#cyclist" x="2809"/>
-  <use href="#cyclist" x="4203"/>
+  <use xlink:href="#tree" transform="translate(31 0) scale(1.36)"/>
+  <use xlink:href="#palm" transform="translate(176 0) scale(.92)"/>
+  <use xlink:href="#tree" transform="translate(275 0) scale(.74)"/>
+  <use xlink:href="#tree" transform="translate(438 0) scale(.92)"/>
+  <use xlink:href="#tree" transform="translate(711 0) scale(.71)"/>
+  <use xlink:href="#tree" transform="translate(910 0) scale(1.02)"/>
+  <use xlink:href="#palm" transform="translate(977 0) scale(.77)"/>
+  <use xlink:href="#tree" transform="translate(1021 0) scale(.74)"/>
+  <use xlink:href="#tree" transform="translate(1653 0) scale(.93)"/>
+  <use xlink:href="#palm" transform="translate(1755 0) scale(-.95 .95)"/>
+  <use xlink:href="#tree" transform="translate(1810 0) scale(1.16)"/>
+  <use xlink:href="#garden" x="62"/><use xlink:href="#garden" x="887"/>
+  <use xlink:href="#garden" x="1280"/><use xlink:href="#garden" x="1657"/>
+  <use xlink:href="#tree" transform="translate(1970 0) scale(1.04)"/>
+  <use xlink:href="#tree" transform="translate(2270 0) scale(-1.04 1.04)"/>
+  <use xlink:href="#tree" transform="translate(2410 0) scale(.78)"/>
+  <use xlink:href="#tree" transform="translate(3025 0) scale(.92)"/>
+  <use xlink:href="#tree" transform="translate(3184 0) scale(-1.14 1.14)"/>
+  <use xlink:href="#tree" transform="translate(3320 0) scale(.83)"/>
+  <use xlink:href="#tree" transform="translate(3712 0) scale(1.25)"/>
+  <use xlink:href="#palm" transform="translate(3830 0) scale(.94)"/>
+  <use xlink:href="#tree" transform="translate(3941 0) scale(-1.08 1.08)"/>
+  <use xlink:href="#tree" transform="translate(4190 0) scale(.81)"/>
+  <use xlink:href="#tree" transform="translate(4679 0) scale(-.7 .7)"/>
+  <use xlink:href="#tree" transform="translate(4780 0) scale(.9)"/>
+  <use xlink:href="#palm" transform="translate(4953 0) scale(-.91 .91)"/>
+  <use xlink:href="#tree" transform="translate(5110 0) scale(1.08)"/>
+  <use xlink:href="#tree" transform="translate(5392 0) scale(-1.36 1.36)"/>
+  <use xlink:href="#garden" x="3602"/><use xlink:href="#garden" x="4961"/>
+  <use xlink:href="#bench" x="212"/><use xlink:href="#bench" x="702"/>
+  <use xlink:href="#bench" x="2149"/><use xlink:href="#bench" x="2450"/>
+  <use xlink:href="#bench" x="2920"/><use xlink:href="#bench" x="3180"/>
+  <use xlink:href="#bench" x="4060"/><use xlink:href="#bench" x="4710"/>
+  <use xlink:href="#walker" x="391" color="#fae387"/>
+  <use xlink:href="#walker" x="854" color="#fffce4"/>
+  <use xlink:href="#stroller" x="1510" color="#f4ae47"/>
+  <use xlink:href="#stroller" x="2115" color="#fbd858"/>
+  <use xlink:href="#walker" x="2332" color="#ecc395"/>
+  <use xlink:href="#stroller" x="2583" color="#2b6d68"/>
+  <use xlink:href="#walker" x="2617" color="#db874a"/>
+  <use xlink:href="#stroller" transform="translate(3072 0) scale(-.97 .97)" color="#fff6d9"/>
+  <use xlink:href="#walker" transform="translate(3470 0) scale(-1 1)" color="#e9cc8d"/>
+  <use xlink:href="#stroller" x="4054" color="#cf653a"/>
+  <use xlink:href="#stroller" x="4874" color="#26836d"/>
+  <use xlink:href="#cyclist" x="105"/>
+  <use xlink:href="#cyclist" x="1752"/>
+  <use xlink:href="#cyclist" x="2809"/>
+  <use xlink:href="#cyclist" x="4203"/>
 </g>
-<use href="#lamp" transform="translate(348 471) scale(.86)"/>
-<use href="#lamp" transform="translate(801 471) scale(.86)"/>
-<use href="#lamp" transform="translate(1640 471) scale(.86)"/>
-<use href="#lamp" transform="translate(2070 471) scale(.86)"/>
-<use href="#lamp" transform="translate(2466 471) scale(.86)"/>
-<use href="#lamp" transform="translate(2894 471) scale(.86)"/>
-<use href="#lamp" transform="translate(3262 471) scale(.86)"/>
-<use href="#lamp" transform="translate(3686 471) scale(.86)"/>
-<use href="#lamp" transform="translate(4105 471) scale(.86)"/>
-<use href="#lamp" transform="translate(4332 471) scale(.86)"/>
-<use href="#lamp" transform="translate(4668 471) scale(.86)"/>
-<use href="#lamp" transform="translate(4907 471) scale(.86)"/>
-<use href="#lamp" transform="translate(5221 471) scale(.86)"/>
-<g transform="translate(2690 230)"><path stroke="#164338" stroke-width="10" d="M0 0V241"/><rect x="-144" width="288" height="61" rx="8" fill="#125845" stroke="#fff5d9" stroke-width="4"/><text text-anchor="middle" y="41" font-family="Arial" font-size="29" font-weight="bold" fill="white">JL. MALIOBORO</text></g>
+<use xlink:href="#lamp" transform="translate(348 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(801 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(1640 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(2070 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(2466 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(2894 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(3262 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(3686 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(4105 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(4332 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(4668 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(4907 471) scale(.86)"/>
+<use xlink:href="#lamp" transform="translate(5221 471) scale(.86)"/>
+<g id="malioboro" transform="translate(2690 230)"><path stroke="#164338" stroke-width="10" d="M0 0V241"/><rect x="-144" width="288" height="61" rx="8" fill="#125845" stroke="#fff5d9" stroke-width="4"/><text text-anchor="middle" y="41" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="bold" fill="white">JL. MALIOBORO</text></g>
 
-<path fill="url(#road)" d="M0 478H5400V600H0Z"/>
-<path stroke="#e4d8b6" stroke-width="13" d="M0 476H5400"/>
-<path stroke="#243839" stroke-width="13" stroke-dasharray="52 52" d="M0 476H5400"/>
-<path stroke="#213435" stroke-width="5" d="M0 485H5400"/>
-<path stroke="#efbe60" stroke-width="3" d="M0 498H5400"/>
-<path stroke="#fffaec" stroke-width="6" stroke-dasharray="145 105" d="M0 565H5400"/>
-<path stroke="#345050" stroke-width="3" stroke-dasharray="151 255 92 21" d="M0 584H5400" opacity=".6"/>
+<g id="street">
+  <path fill="url(#road)" d="M-10800 478H16200V600H-10800Z"/>
+  <path stroke="#e4d8b6" stroke-width="13" d="M-10800 476H16200"/>
+  <path stroke="#243839" stroke-width="13" stroke-dasharray="52 52" stroke-dashoffset="16" d="M-10800 476H16200"/>
+  <path stroke="#213435" stroke-width="5" d="M-10800 485H16200"/>
+  <path stroke="#efbe60" stroke-width="3" d="M-10800 498H16200"/>
+  <path stroke="#fffaec" stroke-width="6" stroke-dasharray="145 105" stroke-dashoffset="-50" d="M-10800 565H16200"/>
+  <path stroke="#345050" stroke-width="3" stroke-dasharray="151 255 92 21" stroke-dashoffset="99" d="M-10800 584H16200" opacity=".6"/>
+</g>
 </svg>

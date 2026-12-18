@@ -82,7 +82,7 @@ function normalize(text) {
   return text.toLowerCase().replace(/[^a-z0-9]/g, '')
 }
 
-export function Journey({ selection, select, query, setQuery }) {
+export function Journey({ selection, select, query, setQuery, children }) {
   const [expanded, setExpanded] = useState(false)
   const input = useRef(null)
   const term = normalize(query)
@@ -132,7 +132,8 @@ export function Journey({ selection, select, query, setQuery }) {
     }}>
       {expanded ? 'Tampilkan lebih sedikit' : 'Lihat semua ' + routes.length + ' jalur'} <Icon name="expand" size={17} />
     </button>}
-    <p className="source">Berdasarkan <a href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">peta Transport for Yogyakarta</a> edisi 1 November 2026. Urutan halte hasil pembacaan peta, belum dikonfirmasi operator.</p>
+    <p className="source">Simulasi jalur berdasarkan <a href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">peta Transport for Yogyakarta</a> edisi 1 November 2026. Urutan halte hasil pembacaan peta, belum dikonfirmasi operator.</p>
     {selection && <RouteDetail selection={selection} select={select} onClose={closeDetail} />}
+    {children}
   </section>
 }
