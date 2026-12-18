@@ -41,7 +41,8 @@ function ThemeSwitch() {
 
 const tabs = [
   ['tarif', 'Tarif'], ['panduan', 'Panduan'], ['aplikasi', 'Aplikasi'],
-  ['jalur', 'Jalur & halte'], ['berita', 'Berita'], ['bantuan', 'Bantuan'],
+  ['jalur', 'Jalur & halte'], ['berita', 'Berita'],
+  ['kerja-sama', 'Kerja Sama'], ['career', 'Career'], ['bantuan', 'Bantuan'],
 ]
 
 function Header() {
@@ -163,6 +164,18 @@ function App() {
         <Trial />
       </Journey>
       <News />
+      <section id="kerja-sama">
+        <div className="wrap split">
+          <h2>Kerja Sama</h2>
+          <p>Informasi kerja sama branding Trans Jogja akan tersedia di sini.</p>
+        </div>
+      </section>
+      <section id="career">
+        <div className="wrap split">
+          <h2>Career</h2>
+          <p>Belum ada informasi lowongan kerja.</p>
+        </div>
+      </section>
       <Help />
     </main>
     <Footer />
