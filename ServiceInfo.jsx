@@ -49,12 +49,21 @@ function CardImage({ card, decorative = false }) {
     alt={decorative ? '' : card.name} width="180" height="115" />
 }
 
-export function Fares() {
-  return <section id="tarif">
-    <div className="wrap split" id="info">
-      <h2>Tarif dan pembayaran</h2>
-      <div className="fare-info">
-        <table>
+export function Services() {
+  return <section id="layanan" aria-labelledby="judul-layanan">
+    <div className="wrap" id="info">
+      <div className="service-intro">
+        <div>
+          <h2 id="judul-layanan">Panduan dan tarif</h2>
+          <p>Transit reguler gratis hingga <strong>{transitMinutes} menit</strong> sejak pembayaran tiket pertama.</p>
+        </div>
+        <a className="card-link" href="#kartu" onClick={() => { document.getElementById('kartu').open = true }}>
+          <span className="fan">{cards.map(card => <CardImage card={card} key={card.id} decorative />)}</span>
+          <span className="inline">Lihat kartu langganan <Icon name="down" size={18} /></span>
+        </a>
+      </div>
+      <div id="tarif" className="fare-info">
+        <table aria-label="Tarif per perjalanan">
           <thead><tr><th scope="col">Per penumpang</th><th scope="col">Reguler</th><th scope="col">L-1</th></tr></thead>
           <tbody>{fares.map(({ type, regular, electric, note }) =>
             <tr key={type}>
@@ -65,18 +74,23 @@ export function Fares() {
           )}</tbody>
         </table>
         <p className="fare-note">— Informasi tarif tunai L-1 belum tersedia.</p>
-        <Panel title="Cara bayar nontunai">
+      </div>
+      <div id="panduan" className="panels">
+        <Panel title="Cara transit" icon="transfer">
+          <p>Anda bisa berganti bus Trans Jogja di halte atau titik pemberhentian bus dalam waktu {transitMinutes} menit sejak pembayaran tiket pertama. Tetap di area halte dan simpan karcis atau kode QR untuk transit reguler gratis.</p>
+          <p>Anda juga dapat berpindah antara bus diesel dan bus listrik. Untuk memastikan biaya perpindahan, tanyakan kepada petugas sebelum transit.</p>
+        </Panel>
+        <Panel title="Kartu langganan" icon="fare" id="kartu"><Subscriptions /></Panel>
+        <Panel title="Jogja Travel Pass" icon="ticket"><TravelPass /></Panel>
+        <Panel title="Ketentuan penumpang" icon="rules"><Rules /></Panel>
+        <Panel title="Cara bayar nontunai" icon="cashless">
           <p>Gunakan kartu uang elektronik (e-money, BRIZZI, Flazz, TapCash), kartu langganan reguler, QRIS, GoPay, ShopeePay, LinkAja, atau AstraPay.</p>
           <p>Anda dapat membayar untuk beberapa penumpang sekaligus, kecuali jika menggunakan KKP.</p>
         </Panel>
-        <Panel title="Kapan anak perlu tiket?">
+        <Panel title="Kapan anak perlu tiket?" icon="child">
           <p>Anak wajib memiliki tiket jika berusia <strong>{childTicket.age} tahun ke atas</strong> atau memiliki tinggi badan <strong>di atas {childTicket.height} cm</strong>. Salah satu syarat sudah cukup.</p>
         </Panel>
       </div>
-      <a className="card-link" href="#kartu" onClick={() => { document.getElementById('kartu').open = true }}>
-        <span className="fan">{cards.map(card => <CardImage card={card} key={card.id} decorative />)}</span>
-        <span className="inline">Lihat kartu langganan <Icon name="down" size={18} /></span>
-      </a>
     </div>
   </section>
 }
@@ -131,26 +145,6 @@ function Rules() {
   </>
 }
 
-export function Guide() {
-  return <section id="panduan">
-    <div className="wrap split">
-      <div>
-        <h2>Panduan penumpang</h2>
-        <p>Transit reguler gratis hingga <strong>{transitMinutes} menit</strong> sejak pembayaran tiket pertama.</p>
-      </div>
-      <div className="panels">
-        <Panel title="Cara transit" icon="transfer">
-          <p>Anda bisa berganti bus Trans Jogja di halte atau titik pemberhentian bus dalam waktu {transitMinutes} menit sejak pembayaran tiket pertama. Transit reguler bebas biaya tambahan.</p>
-          <p>Anda juga dapat berpindah antara bus diesel dan bus listrik. Untuk memastikan biaya perpindahan, tanyakan kepada petugas sebelum transit.</p>
-        </Panel>
-        <Panel title="Kartu langganan" icon="fare" id="kartu"><Subscriptions /></Panel>
-        <Panel title="Jogja Travel Pass" icon="ticket"><TravelPass /></Panel>
-        <Panel title="Ketentuan penumpang" icon="rules"><Rules /></Panel>
-      </div>
-    </div>
-  </section>
-}
-
 function Contact({ link, children, className }) {
   const { icon, label, href } = link
   const brand = ['whatsapp', 'instagram', 'play', 'apple'].includes(icon)
@@ -165,7 +159,7 @@ export function Application() {
     <div className="wrap download">
       <div>
         <h2>Aplikasi Trans Jogja</h2>
-        <p>Cek rute dan estimasi kedatangan bus melalui aplikasi resmi Trans Jogja.</p>
+        <p>Cari bus terdekat, cek halte yang dilewati, dan pantau estimasi kedatangan lewat aplikasi resmi Trans Jogja.</p>
         <div className="stores">
           {[links.play, links.apple].map(link =>
             <Contact key={link.icon} link={link}>
@@ -184,18 +178,21 @@ export function Application() {
 
 export function News() {
   return <section id="berita">
-    <div className="wrap split">
+    <div className="wrap bulletin">
       <h2>Berita</h2>
-      <div>
-        {news.length ? news.map(({ date, title, body }) =>
-          <article key={date + title}>
-            <time dateTime={date}>{new Date(date).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' })}</time>
+      <div className="stories">
+        {news.length ? news.map(({ date, title, body, image, alt }) =>
+          <article key={title}>
+            {image && <a className="story-photo" href={'/media/' + image + '.webp'} target="_blank" rel="noreferrer">
+              <img src={'/media/' + image + '.webp'} alt={alt} loading="lazy" />
+            </a>}
+            {date ? <time dateTime={date}>{new Date(date).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' })}</time> : <span className="eyebrow">Inovasi pembayaran</span>}
             <h3>{title}</h3>
             <p>{body}</p>
           </article>
         ) : <p>Belum ada berita atau pemberitahuan baru.</p>}
-        <Contact className="inline" link={links.instagram}>Ikuti Trans Jogja di Instagram <Icon name="external" size={16} /></Contact>
       </div>
+      <Contact className="inline" link={links.instagram}>Ikuti Trans Jogja di Instagram <Icon name="external" size={16} /></Contact>
     </div>
   </section>
 }

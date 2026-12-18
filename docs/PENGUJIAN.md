@@ -10,9 +10,9 @@ Jalankan `npx vite preview` untuk memeriksa tampilan. Gunakan layar desktop 1440
 | --- | --- |
 | Gulir dari awal ke tengah lalu kembali | Papan Jl. Malioboro terlihat dari kabin, pegangan berayun, dan bus kembali ke posisi awal |
 | Klik **Rute**, lalu pindahkan kursor | Tab tetap aktif sampai pengguna berpindah bagian |
-| Buka **Layanan** lalu pilih **Tarif** | Submenu menutup dan tab Layanan tetap aktif |
-| Pilih **Tentang → Sejarah** lalu **Tentang → Career** | Panel Sejarah terbuka pada pilihan pertama. Pilihan kedua menuju bagian Career |
-| Periksa header pada lebar 1120 dan 1121 piksel | Menu ringkas berganti menjadi tujuh tab yang tidak bertumpuk |
+| Klik **Layanan** | Panduan dan tarif langsung terlihat dalam satu bagian tanpa submenu. Cek juga tautan langsung ke `/#panduan` dan `/#tarif` |
+| Buka **Tentang** | Submenu berisi Profil Perusahaan, Sejarah, Visi Misi, Bantuan, dan Aplikasi Trans Jogja. Tiga pilihan pertama membuka panel yang dituju, dua lainnya menuju bagian terkait |
+| Periksa header pada lebar 1120 dan 1121 piksel | Menu ringkas berganti menjadi enam tab yang tidak bertumpuk |
 | Cari `Malioboro 1`, pilih 1A lalu 8 | Detail menampilkan halte perpindahan pada jalur 8 |
 | Buka `/#kartu` langsung, lalu muat ulang | Panel terbuka dan empat gambar kartu tersedia |
 | Buka **Cara transit**, klik area kosong, lalu ulangi dengan Escape saat fokus di panel | Panel menutup dengan kedua cara |

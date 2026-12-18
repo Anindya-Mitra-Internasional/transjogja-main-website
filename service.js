@@ -5,7 +5,17 @@ export const passDurations = ['1 hari', '3 hari', '1 minggu', '2 minggu']
 export const baggageSize = '50 × 30 × 80 cm'
 
 // Urutkan dari yang terbaru. Format setiap entri { date: 'YYYY-MM-DD', title, body }.
-export const news = []
+export const news = [
+  { date: '2026-05-31', title: 'Trans Jogja Run 2026 di Jogja Expo Center',
+    image: 'run26', alt: 'Poster Trans Jogja Run 2026',
+    body: 'Setelah nomor 5K di Kridosono tahun lalu, edisi 2026 menghadirkan dua pilihan jarak di JEC, yaitu 5K dan 10K.' },
+  { date: '2025-02-23', title: 'Lari 5K dari Stadion Kridosono',
+    image: 'run25', alt: 'Poster Trans Jogja Run 2025',
+    body: 'Trans Jogja Run 2025 mengajak warga menjelajahi pusat kota Yogyakarta dengan berlari sejauh lima kilometer dari Stadion Kridosono.' },
+  { title: 'Mengenal QRIS Tap di Trans Jogja',
+    image: 'qris', alt: 'Peluncuran Jelajah QRIS Tap Nasional',
+    body: 'Dalam agenda Jelajah QRIS Tap Nasional, Trans Jogja memperkenalkan pembayaran dengan mendekatkan ponsel ke pembaca NFC. Tanyakan ketersediaannya kepada petugas sebelum naik.' },
+]
 
 const specialCard = { price: 30000, balance: 20000 }
 export const fares = [

@@ -6,7 +6,7 @@ Konten disimpan di repositori. Situs belum memiliki CMS atau halaman admin. Jika
 
 ## Berita dan pemberitahuan
 
-Di [service.js](../service.js), cari `export const news = []`. Ganti baris itu dengan daftar berita. Contoh berikut hanya untuk pengujian lokal.
+Di [service.js](../service.js), cari `export const news`. Tambahkan entri di awal daftar. Untuk foto, letakkan gambar WebP di `public/media/` dan isi `image` dengan nama berkas tanpa ekstensi serta `alt` dengan deskripsi. Contoh berikut hanya untuk pengujian lokal.
 
 ```js
 export const news = [
