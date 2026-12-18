@@ -12,7 +12,7 @@ Situs informasi penumpang Trans Jogja dengan pencarian jalur dan halte, tarif, p
 - **Menyiapkan pembayaran** — bandingkan tarif, cek harga dan saldo awal empat kartu langganan, lalu lihat tempat pembeliannya.
 - **Mencari informasi layanan** — baca panduan transit dan ketentuan penumpang, unduh peta PDF, buka aplikasi, cek berita, atau hubungi layanan barang tertinggal.
 
-Data jalur tersimpan di dalam proyek. Untuk estimasi kedatangan bus, gunakan tautan aplikasi di bagian **Aplikasi**.
+Data jalur tersimpan di dalam proyek. Untuk estimasi kedatangan bus, pilih **Tentang → Aplikasi Trans Jogja**.
 
 ## Instalasi
 
@@ -34,6 +34,12 @@ Buka alamat yang dicetak Vite, biasanya [localhost:5173](http://localhost:5173).
 | `npm test` | Memeriksa putaran jalur, cakupan halte, dan pilihan transit |
 | `npm run build` | Membuat situs statis dalam `dist/` |
 | `npx vite preview` | Menayangkan hasil build secara lokal, biasanya di port 4173 |
+
+## Navigasi
+
+**Beranda · Layanan · Rute · Berita · Komersial · Tentang**
+
+**Layanan** menggabungkan panduan dan tarif dalam satu bagian di `/#layanan`. Tautan `/#tarif`, `/#panduan` dan `/#kartu` tetap dapat digunakan. **Rute** menuju pencarian di `/#jalur`. Satu-satunya submenu adalah **Tentang**, yang memuat Profil Perusahaan, Sejarah, Visi Misi, Bantuan, dan Aplikasi Trans Jogja.
 
 ## Tampilan
 

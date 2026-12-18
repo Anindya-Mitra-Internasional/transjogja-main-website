@@ -117,6 +117,10 @@ export function Journey({ selection, select, query, setQuery, children }) {
           onChange={event => search(event.target.value)} />
       </label>
     </div>
+    <div className="popular">
+      {['Malioboro 1', 'Stasiun Lempuyangan', 'GSP UGM'].map(name =>
+        <button key={name} aria-pressed={query === name} onClick={() => search(query === name ? '' : name)}>{name}</button>)}
+    </div>
     <p className="result" role="status">
       {term ? (matches.length ? matches.length + ' jalur ditemukan' : 'Jalur tidak ditemukan. Coba nama halte atau nomor lain.') :
         routes.length + ' jalur · ' + stops.size + ' titik pemberhentian'}

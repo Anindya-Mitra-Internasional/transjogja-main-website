@@ -142,6 +142,7 @@ export function Scenery({ onArrival }) {
   return <section className="scene" id="beranda" ref={scene}>
     <div className="hero">
       <div className="intro">
+        <small className="eyebrow">Penghubung Setiap Cerita</small>
         <h1>Naik <span>Trans Jogja<svg viewBox="0 0 350 22" aria-hidden="true">
           <path fill="currentColor" d="M2 17C85-3 237-7 349 13Q350 16 342 16C243 9 130 9 6 22Z"/>
         </svg></span></h1>

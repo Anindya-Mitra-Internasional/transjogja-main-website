@@ -1,9 +1,10 @@
+import { Commercial } from './Commercial'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Scenery } from './Scenery'
 import { Journey } from './Journey'
 import { Brand, Icon } from './Icons'
-import { Fares, Guide, Application, News, Help, Footer, Trial } from './ServiceInfo'
+import { Services, Application, News, Help, Footer, Trial, Panel } from './ServiceInfo'
 import './style.css'
 import './scene.css'
 import './service.css'
@@ -40,15 +41,24 @@ function ThemeSwitch() {
 }
 
 const tabs = [
-  ['tarif', 'Tarif'], ['panduan', 'Panduan'], ['aplikasi', 'Aplikasi'],
-  ['jalur', 'Jalur & halte'], ['berita', 'Berita'], ['bantuan', 'Bantuan'],
+  ['beranda', 'Beranda'], ['layanan', 'Layanan'], ['jalur', 'Rute'],
+  ['berita', 'Berita'], ['komersial', 'Komersial'],
 ]
+const profile = [
+  ['profil', 'Profil Perusahaan'], ['sejarah', 'Sejarah'], ['visi', 'Visi Misi'],
+]
+const aboutLinks = [...profile, ['bantuan', 'Bantuan'], ['aplikasi', 'Aplikasi Trans Jogja']]
 
 function Header() {
-  const [active, setActive] = useState(null)
+  const [active, setActive] = useState('beranda')
+  const [open, setOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
+  const aboutActive = active === 'tentang' || aboutLinks.some(([id]) => id === active)
+  const trigger = useRef(null)
+  const aboutTrigger = useRef(null)
 
   useEffect(() => {
-    const sections = tabs.map(([id]) => document.getElementById(id))
+    const sections = Array.from(document.querySelectorAll('main > section[id]'))
     const header = document.querySelector('header')
     function update() {
       const line = header.offsetHeight + Math.min(120, innerHeight * 0.15)
@@ -76,28 +86,43 @@ function Header() {
     }
   }, [])
 
-  const [open, setOpen] = useState(false)
-  const trigger = useRef(null)
+  function closeMenus() {
+    setAboutOpen(false)
+    setOpen(false)
+  }
+
+  function link([id, label]) {
+    return <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}
+      onClick={() => {
+        const target = document.getElementById(id)
+        if (target instanceof HTMLDetailsElement) target.open = true
+      }}>{label}</a>
+  }
 
   useEffect(() => {
-    if (!open) return
+    if (!open && !aboutOpen) return
     function dismiss(event) {
-      if (!event.target.closest('.menu-btn, #navigation')) setOpen(false)
+      if (!event.target.closest('.menu-btn, #navigation')) closeMenus()
+      else if (!event.target.closest('.nav-group')) setAboutOpen(false)
     }
     document.addEventListener('click', dismiss)
     return () => document.removeEventListener('click', dismiss)
-  }, [open])
+  }, [open, aboutOpen])
 
   function closeOnEscape(event) {
-    if (event.key === 'Escape' && open) {
+    if (event.key !== 'Escape') return
+    if (aboutOpen) {
+      aboutTrigger.current.focus()
+      setAboutOpen(false)
+    } else if (open) {
       setOpen(false)
       trigger.current.focus()
     }
   }
 
   return <header onKeyDown={closeOnEscape}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
-    <div className="navbar" onClick={event => { if (event.target.closest('a')) setOpen(false) }}>
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeMenus() }}>
+    <div className="navbar" onClick={event => { if (event.target.closest('a')) closeMenus() }}>
       <Brand />
       <div className="actions">
         <ThemeSwitch />
@@ -105,14 +130,22 @@ function Header() {
           <Icon name="map" size={18} /> Peta jaringan
         </a>
         <button ref={trigger} className="icon-btn menu-btn" aria-label="Menu navigasi" aria-expanded={open}
-          aria-controls="navigation" onClick={() => setOpen(!open)}>
+          aria-controls="navigation" onClick={() => open ? closeMenus() : setOpen(true)}>
           <Icon name={open ? 'close' : 'menu'} />
         </button>
       </div>
       <nav id="navigation" className={open ? 'open' : ''} aria-label="Menu utama">
-        {tabs.map(([id, label]) =>
-          <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>
-        )}
+        {tabs.map(link)}
+        <div className="nav-group"
+          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setAboutOpen(false) }}>
+          <button ref={aboutTrigger} aria-expanded={aboutOpen} aria-controls="links-tentang"
+            aria-current={aboutActive ? 'location' : undefined} onClick={() => setAboutOpen(!aboutOpen)}>
+            Tentang <Icon name="expand" size={15} />
+          </button>
+          <div id="links-tentang" className="submenu" inert={!aboutOpen}>
+            <div>{aboutLinks.map(link)}</div>
+          </div>
+        </div>
         <a className="mobile-map" href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">
           <Icon name="map" size={18} /> Peta jaringan
         </a>
@@ -156,14 +189,43 @@ function App() {
     <Header />
     <main onKeyDown={closePanelOnEscape}>
       <Scenery onArrival={name => { setQuery(name); select(null) }} />
-      <Fares />
-      <Guide />
-      <Application />
+      <Services />
       <Journey selection={selection} select={select} query={query} setQuery={setQuery}>
         <Trial />
       </Journey>
       <News />
+      <Commercial />
+      <section id="tentang">
+        <div className="wrap split">
+          <h2>Tentang Trans Jogja</h2>
+          <div className="panels">
+            {profile.map(([id, label]) =>
+              <Panel key={id} id={id} title={label}>
+                {id === 'profil' && <>
+                  <img className="about-photo" loading="lazy" src="/media/bus.webp" alt="Armada kuning Trans Jogja" />
+                  <p>PT Anindya Mitra Internasional (Perseroda) adalah badan usaha milik Daerah Istimewa Yogyakarta. Melalui Unit Transportasi, PT AMI mengelola layanan Trans Jogja.</p>
+                  <p>Petugas memantau posisi bus dan mencatat waktu kedatangan di halte untuk menjaga keteraturan perjalanan.</p>
+                </>}
+                {id === 'sejarah' && <>
+                  <p><strong>2012</strong> · PT AMI menerima hibah 20 bus dari Pemerintah Daerah DIY.</p>
+                  <p><strong>2019</strong> · PT AMI mulai mengelola halte Trans Jogja.</p>
+                  <p><strong>2020–2022</strong> · Jumlah bus dan jam layanan menyesuaikan kondisi pandemi.</p>
+                  <p><strong>2023</strong> · Pengembangan trayek menjangkau Godean, Pakem, dan Palbapang.</p>
+                  <p><strong>2024</strong> · Trans Jogja meluncurkan jalur 1C.</p>
+                </>}
+                {id === 'visi' && <>
+                  <img className="about-photo" loading="lazy" src="/media/peta.webp" alt="Penumpang membaca peta jaringan Trans Jogja" />
+                  <p>Trans Jogja mengupayakan angkutan penumpang bersubsidi yang andal dan terjangkau.</p>
+                  <p>Prioritas layanan meliputi keselamatan dan kenyamanan, akses ke pusat pendidikan, wisata, ekonomi dan budaya, serta pelayanan yang mendorong warga naik angkutan umum.</p>
+                  <p>Dalam jangka panjang, Trans Jogja mendukung transportasi yang terintegrasi dan berkelanjutan untuk membantu mengurangi kemacetan kota.</p>
+                </>}
+              </Panel>
+            )}
+          </div>
+        </div>
+      </section>
       <Help />
+      <Application />
     </main>
     <Footer />
   </>

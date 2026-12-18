@@ -39,7 +39,6 @@
 html {scroll-padding-top:var(--top)}
 @media(prefers-reduced-motion:no-preference) {
   html {scroll-behavior:smooth}
-  nav a {transition:background-color .28s ease,color .22s ease}
 }
 summary, #detail, #kartu {scroll-margin-top:16px}
 body {margin:0;color:var(--ink);background:var(--paper);font:500 16px/1.55 "Plus Jakarta Sans",sans-serif}
@@ -74,11 +73,32 @@ header {
 .navbar {height:100%;justify-content:space-between;gap:20px;font-size:14px}
 .brand {display:flex;color:var(--brand);width:clamp(142px,13vw,180px)}
 .brand svg {width:100%;height:auto}
-nav {gap:3px}
-nav a {padding:11px clamp(8px,1.05vw,16px);border-radius:24px;white-space:nowrap}
+nav {gap:clamp(12px,4vw - 34px,26px)}
+nav > a,.nav-group button {
+  display:flex;align-items:center;gap:5px;
+  padding:11px clamp(12px,2vw - 13px,14px);border-radius:24px;white-space:nowrap
+}
+.nav-group {position:relative}
+.nav-group button[aria-expanded=true] svg {rotate:180deg}
+.submenu {display:grid;grid-template-rows:1fr;opacity:1}
+.submenu[inert] {grid-template-rows:0fr;opacity:0;pointer-events:none}
+.submenu > div {min-height:0;overflow:hidden}
+.submenu a {display:block;margin:5px 6px;padding:10px 14px;border-radius:12px}
+@media(prefers-reduced-motion:no-preference) {
+  nav a,.nav-group button {transition:background-color .28s ease,color .22s ease}
+  .submenu {transition:grid-template-rows .36s ease,opacity .28s}
+  .nav-group button svg {transition:rotate .3s}
+}
+nav [aria-current] {background:var(--heading);color:var(--inverse)}
+nav :is(:focus-visible,[aria-expanded=true]):not([aria-current]) {
+  background:var(--gold);color:#102f25
+}
+@media(hover:hover) {
+  nav :is(a,button):hover:not([aria-current]) {background:var(--gold);color:#102f25}
+}
 .actions {gap:12px;order:1}
 .map-btn {font-weight:700;padding:12px 21px;border-radius:30px;color:var(--inverse);background:var(--heading)}
-.menu-btn,.mobile-map {display:none}
+.menu-btn,nav .mobile-map {display:none}
 
 /* Pencarian dan pilihan jalur */
 .finder {justify-content:space-between;gap:28px;align-items:end}
@@ -152,9 +172,8 @@ aside p {margin:14px 0}
 /* Perubahan warna menjaga posisi teks dan area klik tetap sama. */
 summary {border-radius:14px;padding-inline:12px}
 .inline,.stop-link,.trial a {border-radius:6px}
-nav a[aria-current],nav a:focus-visible {background:var(--heading);color:var(--inverse)}
 @media(hover:hover) {
-  nav a:hover,.icon-btn:hover,.more:hover,.switches button:hover {
+  .icon-btn:hover,.more:hover,.switches button:hover {
     background:var(--heading);color:var(--inverse);border-color:var(--heading)
   }
   .map-btn:hover,.switches [aria-pressed=true]:hover,.options button:hover {
@@ -178,9 +197,27 @@ nav a[aria-current],nav a:focus-visible {background:var(--heading);color:var(--i
   .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
   .wrap,.navbar {width:92%}
 }
-@media(max-width:940px){
+@media(width > 1120px) {
+  .navbar {width:min(94%,1480px)}
+  .submenu {
+    position:absolute;top:calc(100% + 10px);right:0;min-width:238px;
+    background:var(--surface);border-radius:16px;
+    box-shadow:0 0 0 1px var(--line),0 10px 32px #082d2326
+  }
+  .submenu::before {
+    content:"";position:absolute;top:-6px;right:40px;width:12px;height:12px;
+    transform:rotate(45deg);background:var(--surface);
+    border-left:1px solid var(--line);border-top:1px solid var(--line)
+  }
+  .submenu > div {max-height:calc(100dvh - var(--top) - 16px);overflow-y:auto}
+}
+@media(1120px < width <= 1200px){
+  .navbar {width:96%;gap:12px}
+  .map-btn {padding-inline:12px}
+}
+@media(max-width:1120px){
   :root {--top:68px}
-  .menu-btn,.mobile-map {display:inline-flex}
+  .menu-btn,nav .mobile-map {display:inline-flex}
   .map-btn {display:none}
   nav {
     display:grid;gap:0;position:absolute;top:100%;left:0;width:100%;
@@ -193,8 +230,12 @@ nav a[aria-current],nav a:focus-visible {background:var(--heading);color:var(--i
     nav {transition:visibility .32s, opacity .32s, translate .38s ease-out}
     nav.open {transition:opacity .32s, translate .38s ease-out}
   }
-  nav a {padding:14px}
-  .mobile-map {align-items:center;gap:8px}
+  nav > a,.nav-group button {padding:14px;width:100%}
+  .nav-group button {justify-content:space-between}
+  .submenu {margin-left:12px;background:var(--tint);border-radius:16px}
+  nav .mobile-map {gap:10px}
+}
+@media(max-width:940px){
   .detail-grid {grid-template-columns:1fr;gap:32px}
   aside {position:static}
   .trial ol {columns:2}

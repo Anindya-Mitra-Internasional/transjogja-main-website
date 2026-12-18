@@ -8,7 +8,7 @@
 - Gunakan variabel tema di [style.css](style.css). Hijau `#0e4a31` menjadi warna utama, kuning `#fdc421` menandai aksi, dan krem `#fffdf6` menjadi latar mode terang.
 - Pertahankan nomor dan warna jalur. Pastikan teks tetap terbaca di tema terang dan gelap.
 - Tab yang mewakili bagian aktif memakai `aria-current="location"`. Pertahankan indikator fokus untuk pengguna keyboard.
-- Pada lebar hingga 940 piksel, navigasi berpindah ke menu ringkas. Cek agar kontrol dan tabel dapat dibaca tanpa menggulir secara horizontal.
+- Pada lebar hingga 1120 piksel, navigasi berpindah ke menu ringkas. Cek agar kontrol dan tabel dapat dibaca tanpa menggulir secara horizontal.
 - Panorama berukuran 5400 × 600 dan bus 1200 × 440. Jika ilustrasi diganti, periksa titik pusat jendela, posisi ban, dan koordinat papan Malioboro di [Scenery.jsx](Scenery.jsx).
 
 ## Interaksi
