@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 420">
+<circle cx="1110" cy="175" r="132" fill="#ffcc55"/>
+<path fill="#97ccbc" d="M0 305L240 220 370 240 580 189 668 131 703 124 740 84 777 90 823 135 987 210 1230 260 1500 166V420H0"/>
+<path fill="#69ad98" d="M740 84L640 220 748 133 722 197 785 126 899 233 777 90ZM0 181Q260 340 610 225T1110 257L1500 210V420H0"/>
+<g fill="#337965"><path id="roof" d="M0 303l70-28 32-43 32 43 70 28-28 1v70H28v-70Z"/>
+<use href="#roof" x="175" y="12"/><use href="#roof" x="350"/><use href="#roof" x="825"/><use href="#roof" x="1190" y="-26"/><use href="#roof" x="1360"/></g>
+<g stroke="#174a3c" stroke-width="4" fill="#fff8dd" transform="translate(1110 0)">
+<path fill="#ffbf26" d="M0 12L9 74H-9Z"/><path d="M-15 74H15L28 192H-28Z M-41 192H41L33 209V276L55 296V350H-55V296L-33 276V209Z"/>
+<path fill="#e4a52c" d="M-23 72H23V82H-23Z M-41 192H41V203H-41Z M-40 270H40V280H-40Z M0 217L15 238 0 259-15 238Z"/></g>
+<path stroke="#125744" stroke-width="85" stroke-dasharray="1 55" stroke-linecap="round" d="M0 337H1500"/>
+<path fill="#103e35" d="M0 360H1500V420H0Z"/><path stroke="#ffedbc" stroke-width="5" stroke-dasharray="130 85" d="M0 396H1500"/>
+</svg>

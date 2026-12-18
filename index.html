@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Trans Jogja — Jalur, halte dan tarif bus</title>
+    <meta name="description" content="Temukan jalur Trans Jogja, halte untuk berpindah bus, tarif dan jam layanan di Yogyakarta.">
+    <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      // Terapkan preferensi sebelum tampilan pertama.
+      const root = document.documentElement
+      root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      try {
+        const saved = localStorage.getItem('transjogja-theme')
+        if (saved === 'dark' || saved === 'light') root.dataset.theme = saved
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

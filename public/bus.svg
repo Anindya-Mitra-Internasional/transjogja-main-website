@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220">
+<ellipse cx="299" cy="199" rx="291" ry="10" opacity=".26"/>
+<rect x="118" y="8" width="300" height="32" rx="12" fill="#eeeeda"/>
+<path fill="#049662" stroke="#093e36" stroke-width="4" d="M11 178V44Q11 23 33 23H535Q560 23 566 53L585 134V178Z"/>
+<path fill="#ffcb38" d="M13 127H231L306 163H583V176H275L206 145H13Z"/>
+<path fill="#123a39" d="M13 43H562L579 116H13Z"/>
+<g fill="#76aaa2"><rect id="w" x="24" y="51" width="69" height="56" rx="4"/>
+<use href="#w" x="79"/><use href="#w" x="158"/><use href="#w" x="237"/><use href="#w" x="316"/>
+<path d="M522 51H555L570 107H522Z"/></g>
+<rect x="425" y="44" width="86" height="126" fill="#143432"/><path stroke="#5a8882" stroke-width="30" d="M448 55V159M488 55V159"/>
+<text x="304" y="148" fill="white" font-family="Arial" font-weight="900" font-size="23" font-style="italic">transjogja</text>
+<g id="wheel"><circle cx="114" cy="174" r="31" fill="#102b2c"/><circle cx="114" cy="174" r="17" fill="#eae7d5"/><circle cx="114" cy="174" r="8" fill="#487571"/></g><use href="#wheel" x="264"/>
+<path stroke="#fff7cc" stroke-width="11" d="M561 145H585"/></svg>

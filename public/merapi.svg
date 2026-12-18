@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="mountain" x2=".15" y2="1">
+    <stop stop-color="#3d746d"/><stop offset=".5" stop-color="#6d9f92"/><stop offset="1" stop-color="#b9cbb0"/>
+  </linearGradient>
+  <linearGradient id="terrace" x2="0" y2="1">
+    <stop stop-color="#6fa28a"/><stop offset="1" stop-color="#175351"/>
+  </linearGradient>
+  <linearGradient id="disc" x2="0" y2="1">
+    <stop stop-color="#ffdb68"/><stop offset=".5" stop-color="#ffb343"/><stop offset="1" stop-color="#f38043"/>
+  </linearGradient>
+  <radialGradient id="halo">
+    <stop stop-color="#fff6bb" stop-opacity=".9"/><stop offset=".54" stop-color="#ffc763" stop-opacity=".32"/><stop offset="1" stop-color="#ffd28e" stop-opacity="0"/>
+  </radialGradient>
+  <g id="cloud">
+    <path fill="#fffcef" d="M0 0q12-7 51-8q29-25 76-14q9-18 31-17q39-68 106-9q30-4 49 24q41-4 53 11q49 2 67 6l-47 5Z"/>
+    <path fill="#fbdfba" opacity=".52" d="M24-4q58-4 120-5q52-31 92-8q44-20 83-1q46 13 71 14Z"/>
+    <path fill="#fffcef" d="M146 8H472L206 14ZM-22-13H44L6-10Z"/>
+  </g>
+  <path id="bird" fill="#1c4b46" d="M-22-9Q-7-11 1 0Q10-12 25-10Q6-6 1 8Q-6-6-22-9Z"/>
+</defs>
+<circle cx="419" cy="218" r="216" fill="url(#halo)"/>
+<circle cx="419" cy="218" r="133" fill="url(#disc)"/>
+<g fill="none" stroke="#fff8cf" opacity=".8">
+  <circle cx="419" cy="218" r="143" stroke-width="2"/>
+  <circle cx="419" cy="218" r="153"/>
+</g>
+<use href="#cloud" transform="translate(24 151) scale(.9 .83)"/>
+<use href="#cloud" transform="translate(1312 99) scale(1.04 .67)"/>
+<use href="#cloud" transform="translate(904 192) scale(.64 .52)" opacity=".78"/>
+<path fill="#fdf6d5" opacity=".8" d="M125 183H482L350 187ZM291 197H355L346 199ZM1479 142H1683L1630 145ZM976 141H1191L1108 144Z"/>
+<path fill="#acc4ae" d="M0 228L69 246 197 239 256 266 367 249 396 259 436 251 479 260 537 255 757 264 876 223 918 230 1072 264 1170 223 1234 228 1348 187 1472 215 1564 215 1711 166 1800 158V458H0Z"/>
+<path fill="url(#mountain)" d="M0 283L263 301 419 250 461 225 480 223 540 193 582 149 605 144 647 98 662 99 677 108 695 108 747 159 770 173 784 174 836 211 916 246 978 253 1113 297 1242 325 1466 280 1800 263V462H0Z"/>
+<path fill="#355d60" opacity=".54" d="M647 98L596 177 649 125 641 165 675 123 726 180 746 186 802 227 698 177 764 238 722 214 712 240 750 269 875 291 814 255 798 232 955 282 836 211 784 174 770 173 747 159 695 108 677 108 662 99Z"/>
+<path fill="#facb8d" opacity=".82" d="M647 98L605 144 582 149 540 193 480 223 461 225 419 250 482 231 551 199 589 165 573 187 607 153ZM658 107L627 172 662 124 681 121 671 108ZM589 170L531 236 572 208ZM515 227L460 278 478 258Z"/>
+<path fill="#a5bb99" d="M622 169L589 201 550 254 585 218 590 225ZM650 151L622 209 571 263 630 213ZM675 157L682 200 703 219 689 179Z"/>
+<path fill="#fff4cd" opacity=".46" d="M0 288Q322 255 515 277T947 277T1422 270T1800 240V370H0Z"/>
+<path fill="url(#terrace)" d="M0 190Q114 184 231 251T474 304Q577 312 712 282Q911 238 1034 289T1410 269Q1617 237 1800 172V600H0Z"/>
+<path fill="#256557" opacity=".86" d="M0 229Q124 241 196 278L322 328Q540 373 761 330T1080 329Q1407 358 1585 273L1800 229V600H0Z"/>
+<path fill="none" stroke="#eed17e" stroke-width="3" opacity=".57" d="M0 241Q106 248 207 306M0 267Q96 271 176 309M1348 337Q1520 307 1634 266T1800 226M1550 335L1800 265"/>
+<use href="#bird" transform="translate(836 114) rotate(15) scale(.84)"/>
+<use href="#bird" transform="translate(878 93) rotate(-16) scale(.55)"/>
+<use href="#bird" transform="translate(918 122) rotate(-8) scale(.93)"/>
+<use href="#bird" transform="translate(486 70) rotate(10) scale(.6)"/>
+</svg>
