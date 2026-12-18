@@ -28,6 +28,7 @@ const paths = {
   close: 'M6 6l12 12M6 18 18 6',
   menu: 'M3 6h18M3 12h18M3 18h18',
   bus: 'M5 18V6q0-3 3-3h8q3 0 3 3v12H5Zm0-7h14M7 18v3m10-3v3M8 15h1m6 0h1',
+  briefcase: 'M4 8h16q1 0 1 1v10q0 1-1 1H4q-1 0-1-1V9q0-1 1-1Zm5 0V6q0-2 2-2h2q2 0 2 2v2M3 13h18',
 }
 
 export function Icon({ name, size = 20 }) {
