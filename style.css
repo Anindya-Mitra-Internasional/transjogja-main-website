@@ -37,6 +37,10 @@
 }
 * {box-sizing:border-box}
 html {scroll-padding-top:var(--top)}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  nav a {transition:background-color .28s ease,color .22s ease}
+}
 summary, #detail, #kartu {scroll-margin-top:16px}
 body {margin:0;color:var(--ink);background:var(--paper);font:500 16px/1.55 "Plus Jakarta Sans",sans-serif}
 h1,h2,h3,h4,p {margin:0}
@@ -148,7 +152,7 @@ aside p {margin:14px 0}
 /* Perubahan warna menjaga posisi teks dan area klik tetap sama. */
 summary {border-radius:14px;padding-inline:12px}
 .inline,.stop-link,.trial a {border-radius:6px}
-nav a:focus-visible {background:var(--heading);color:var(--inverse)}
+nav a[aria-current],nav a:focus-visible {background:var(--heading);color:var(--inverse)}
 @media(hover:hover) {
   nav a:hover,.icon-btn:hover,.more:hover,.switches button:hover {
     background:var(--heading);color:var(--inverse);border-color:var(--heading)

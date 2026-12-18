@@ -39,7 +39,43 @@ function ThemeSwitch() {
   </button>
 }
 
+const tabs = [
+  ['tarif', 'Tarif'], ['panduan', 'Panduan'], ['aplikasi', 'Aplikasi'],
+  ['jalur', 'Jalur & halte'], ['berita', 'Berita'], ['bantuan', 'Bantuan'],
+]
+
 function Header() {
+  const [active, setActive] = useState(null)
+
+  useEffect(() => {
+    const sections = tabs.map(([id]) => document.getElementById(id))
+    const header = document.querySelector('header')
+    function update() {
+      const line = header.offsetHeight + Math.min(120, innerHeight * 0.15)
+      const current = sections.findLast(section => section.getBoundingClientRect().top <= line)
+      // Bagian terakhir bisa terlalu pendek untuk mencapai bagian atas layar.
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+      if (bottom) {
+        const target = sections.find(section => '#' + section.id === location.hash)
+        setActive(target && target.getBoundingClientRect().top >= header.offsetHeight - 1
+          ? target.id : sections.at(-1).id)
+      } else {
+        setActive(current?.id ?? null)
+      }
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(document.querySelector('main'))
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    window.addEventListener('hashchange', update)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('hashchange', update)
+    }
+  }, [])
+
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
 
@@ -74,12 +110,9 @@ function Header() {
         </button>
       </div>
       <nav id="navigation" className={open ? 'open' : ''} aria-label="Menu utama">
-        <a href="#tarif">Tarif</a>
-        <a href="#panduan">Panduan</a>
-        <a href="#aplikasi">Aplikasi</a>
-        <a href="#jalur">Jalur & halte</a>
-        <a href="#berita">Berita</a>
-        <a href="#bantuan">Bantuan</a>
+        {tabs.map(([id, label]) =>
+          <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined}>{label}</a>
+        )}
         <a className="mobile-map" href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">
           <Icon name="map" size={18} /> Peta jaringan
         </a>
@@ -116,7 +149,7 @@ function App() {
     const target = document.getElementById(location.hash.slice(1))
     if (!target) return
     if (target instanceof HTMLDetailsElement) target.open = true
-    target.scrollIntoView()
+    target.scrollIntoView({ behavior: 'instant' })
   }, [])
 
   return <>
