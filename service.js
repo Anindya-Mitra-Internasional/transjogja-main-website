@@ -4,6 +4,9 @@ export const childTicket = { age: 3, height: 90 }
 export const passDurations = ['1 hari', '3 hari', '1 minggu', '2 minggu']
 export const baggageSize = '50 × 30 × 80 cm'
 
+// Urutkan dari yang terbaru. Format setiap entri { date: 'YYYY-MM-DD', title, body }.
+export const news = []
+
 const specialCard = { price: 30000, balance: 20000 }
 export const fares = [
   { type: 'Tunai', regular: 3500, electric: null },

@@ -132,7 +132,7 @@ export function Journey({ selection, select, query, setQuery, children }) {
     }}>
       {expanded ? 'Tampilkan lebih sedikit' : 'Lihat semua ' + routes.length + ' jalur'} <Icon name="expand" size={17} />
     </button>}
-    <p className="source">Simulasi jalur berdasarkan <a href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">peta Transport for Yogyakarta</a> edisi 1 November 2026. Urutan halte hasil pembacaan peta, belum dikonfirmasi operator.</p>
+    <p className="source">Simulasi jalur diadaptasi dari <a href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">peta jaringan</a> karya <a href="https://s.id/TransitMapYK" target="_blank" rel="noreferrer">Transport for Yogyakarta</a> edisi 1 November 2026 (CC BY-SA). Urutan halte belum dikonfirmasi operator.</p>
     {selection && <RouteDetail selection={selection} select={select} onClose={closeDetail} />}
     {children}
   </section>

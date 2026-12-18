@@ -1,6 +1,7 @@
-.scene[data-drive]::after {content:"";display:block;height:145svh}
+.scene[data-drive]::after {content:"";display:block;height:210svh}
 .hero {
   position:sticky;
+  overflow:clip;
   top:var(--top);
   min-height:calc(100svh - var(--top));
   display:grid;
@@ -44,14 +45,21 @@ h1 svg {position:absolute;color:var(--gold);width:49%;bottom:-.24em;right:-1%;ro
   border-radius:40px;
   color:var(--green);
   background:var(--gold);
-  transition:background .2s,transform .2s;
+  transition:background-color .2s,color .2s,transform .2s;
 }
 .secondary {background:var(--surface);color:var(--heading);border:1px solid var(--line)}
-.cta:hover {background:var(--amber);transform:translateY(-2px)}
-.secondary:hover {background:var(--heading);color:var(--inverse)}
+@media(hover:hover) {
+  .cta:hover,.arrival a:hover {background:var(--green);color:white;transform:translateY(-2px)}
+  .secondary:hover {background:var(--gold);color:var(--green);border-color:var(--gold)}
+}
+.intro:not(:has(:focus-visible)) {
+  opacity:calc(1 - var(--fade, 0));
+  translate:0 calc(-48px * var(--fade, 0));
+  transition:none;
+}
+.scene[data-departed] .intro:not(:has(:focus-visible)) {pointer-events:none}
 .arrival {visibility:hidden;opacity:0}
-.scene[data-arrived] .intro:not(:focus-within) {opacity:0;pointer-events:none;transition:none}
-.scene[data-arrived] .intro:not(:focus-within) + .arrival {visibility:visible;opacity:1}
+.scene[data-arrived] .intro:not(:has(:focus-visible)) + .arrival {visibility:visible;opacity:1}
 .arrival h2 {margin:12px 0 24px;font-size:clamp(36px,7vw,94px)}
 .arrival span {margin-left:6px}
 .arrival a {display:inline-flex;align-items:center;gap:8px;border-radius:60px;padding:10px 20px 10px 12px;background:var(--surface)}
@@ -60,11 +68,11 @@ h1 svg {position:absolute;color:var(--gold);width:49%;bottom:-.24em;right:-1%;ro
   grid-row:2;
   container-type:size;
   position:relative;
-  overflow:hidden;
   min-height:11.1112vw;
   height:min(54svh, max(33.3333vw, 43svh), 90vw);
   pointer-events:none;
 }
+.street-view {position:absolute;inset:0;transform-origin:center bottom}
 .frame img {position:absolute;left:0;bottom:0;height:100%;width:auto;max-width:none}
 .frame .sky {height:auto;width:max(110%,300cqh);top:0;left:38%;translate:-35% 0}
 .frame .bus {
@@ -94,12 +102,16 @@ h1 svg {position:absolute;color:var(--gold);width:49%;bottom:-.24em;right:-1%;ro
   .arrival .badge {min-width:32px;height:32px;font-size:13px}
 }
 @media(max-width:355px) {
-  .hero-actions {flex-direction:column;align-items:center}
-  .cta {min-width:205px}
+  .hero-actions {flex-wrap:wrap}
+  .cta {font-size:13px;padding:11px;gap:4px}
+}
+@media(max-height:650px) and (orientation:portrait) {
+  .intro,.arrival {padding-block:12px}
+  .intro p {margin:20px auto 16px}
 }
 @media(prefers-reduced-motion:reduce) {
   .intro,.arrival,.cta {transition:none}
-  .cta:hover {transform:none}
+  .cta:hover,.arrival a:hover {transform:none}
 }
 @media(max-height:860px) and (orientation:landscape) {
   .intro,.arrival {padding:10px 0}
@@ -107,5 +119,10 @@ h1 svg {position:absolute;color:var(--gold);width:49%;bottom:-.24em;right:-1%;ro
   .frame {height:clamp(min(27vw,32svh), min(52svh, 33.3333vw), 100svh - var(--top) - 256px)}
 }
 @media(max-height:540px) and (orientation:landscape) {
-  .frame {height:28vw}
+  .frame {height:clamp(32svh,100svh - var(--top) - 168px,48svh)}
+  .intro,.arrival {padding:5px 0}
+  .intro p {margin:3svh auto 2svh;font-size:14px}
+  .cta {padding:10px 16px;font-size:14px}
+  .arrival h2 {font-size:12svh;margin:1svh 0 2svh}
+  .arrival a {padding:5px 12px}
 }

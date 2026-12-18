@@ -3,10 +3,12 @@ import { createRoot } from 'react-dom/client'
 import { Scenery } from './Scenery'
 import { Journey } from './Journey'
 import { Brand, Icon } from './Icons'
-import { Fares, Guide, Application, Help, Footer, Trial } from './ServiceInfo'
+import { Fares, Guide, Application, News, Help, Footer, Trial } from './ServiceInfo'
 import './style.css'
 import './scene.css'
 import './service.css'
+import './dropdown.css'
+import './cursor.css'
 
 function ThemeSwitch() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme)
@@ -42,6 +44,15 @@ function Header() {
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
 
+  useEffect(() => {
+    if (!open) return
+    function dismiss(event) {
+      if (!event.target.closest('.menu-btn, #navigation')) setOpen(false)
+    }
+    document.addEventListener('click', dismiss)
+    return () => document.removeEventListener('click', dismiss)
+  }, [open])
+
   function closeOnEscape(event) {
     if (event.key === 'Escape' && open) {
       setOpen(false)
@@ -68,6 +79,7 @@ function Header() {
         <a href="#panduan">Panduan</a>
         <a href="#aplikasi">Aplikasi</a>
         <a href="#jalur">Jalur & halte</a>
+        <a href="#berita">Berita</a>
         <a href="#bantuan">Bantuan</a>
         <a className="mobile-map" href="/peta-jaringan.pdf" target="_blank" rel="noreferrer">
           <Icon name="map" size={18} /> Peta jaringan
@@ -81,6 +93,25 @@ function App() {
   const [query, setQuery] = useState('')
   const [selection, select] = useState(null)
 
+  useEffect(() => {
+    function dismissPanels(event) {
+      // Biarkan tautan tujuan dan kontrol lain bekerja tanpa menggeser konten.
+      if (event.target.closest('details, a, button, input, label, nav')) return
+      document.querySelectorAll('main details[open]').forEach(panel => { panel.open = false })
+    }
+    document.addEventListener('click', dismissPanels)
+    return () => document.removeEventListener('click', dismissPanels)
+  }, [])
+
+  function closePanelOnEscape(event) {
+    if (event.key !== 'Escape') return
+    const panel = event.target.closest('details[open]')
+    if (panel) {
+      panel.open = false
+      panel.querySelector('summary').focus()
+    }
+  }
+
   // Pada kunjungan lewat tautan langsung, target baru ada setelah React dirender.
   useEffect(() => {
     const target = document.getElementById(location.hash.slice(1))
@@ -91,7 +122,7 @@ function App() {
 
   return <>
     <Header />
-    <main>
+    <main onKeyDown={closePanelOnEscape}>
       <Scenery onArrival={name => { setQuery(name); select(null) }} />
       <Fares />
       <Guide />
@@ -99,6 +130,7 @@ function App() {
       <Journey selection={selection} select={select} query={query} setQuery={setQuery}>
         <Trial />
       </Journey>
+      <News />
       <Help />
     </main>
     <Footer />

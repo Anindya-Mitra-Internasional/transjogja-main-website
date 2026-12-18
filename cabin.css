@@ -1,0 +1,98 @@
+/* Bagian dalam bus di depan panorama yang sama. */
+.cabin {
+  --post:clamp(12px,1.5vw,30px);
+  --tube:#985216,#faa617 19%,#ffde54 47%,#fff0a1 58%,#ffc32a 74%,#af6219;
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:linear-gradient(#637477 0%,#273e49 1% 4%,#122830 4% 9%,transparent 9% 88%,#354951 88%,#152930 95%);
+}
+.windshield {
+  position:absolute;
+  inset:8% 3.8% 9%;
+  border-radius:clamp(22px,4vw,80px);
+  box-shadow:0 0 0 6px #081a21,0 0 0 10px #526469,0 0 0 18px #172b32,
+    0 0 0 110vmax #2a4249,inset 0 8px 30px #08273144;
+  background:
+    linear-gradient(117deg,transparent 14%,#fff2 14% 19%,transparent 19% 21%,#fff1 21% 22%,transparent 22% 74%,#fff2 74% 82%,transparent 82%),
+    linear-gradient(#07293945,transparent 26% 74%,#0b383537);
+}
+.cabin::before,.cabin::after {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:7%;
+  background:linear-gradient(#162c35 6%,#364e54 8% 16%,#2a4047 20% 67%,#50676d 69%,#0b1b23 81%);
+}
+.cabin::before {top:auto;bottom:0;height:10%;transform:rotate(180deg)}
+.cabin::after {
+  background:
+    linear-gradient(#fffde5,#c6d6cb) center 25% / 41% 17% no-repeat,
+    linear-gradient(#0a202b,#162b32) center 24% / 42% 34% no-repeat,
+    linear-gradient(#52656a,#35474e 65%,#263a43 70%,#0d222b);
+}
+.poles::before,.poles::after {
+  content:"";
+  position:absolute;
+  height:100%;
+  width:var(--post);
+  left:3%;
+  background:linear-gradient(90deg,var(--tube));
+  box-shadow:0 0 0 2px #081a25;
+}
+.poles::after {left:auto;right:3%}
+.rail {
+  position:absolute;
+  top:8%;
+  height:var(--post);
+  width:100%;
+  display:flex;
+  justify-content:space-evenly;
+  background:linear-gradient(var(--tube));
+  box-shadow:0 0 0 2px #0c2228,0 6px 9px #10283830;
+}
+.rail::before,.rail::after {
+  content:"";
+  position:absolute;
+  width:calc(var(--post) * 1.5);
+  top:-46%;
+  bottom:-46%;
+  left:calc(3% - var(--post) * .25);
+  border:2px solid #11252b;
+  border-radius:5px;
+  background:linear-gradient(90deg,#223433,#99a69a,#384b51);
+}
+.rail::after {left:auto;right:calc(3% - var(--post) * .25)}
+.rail span {
+  margin-top:calc(var(--post) * -.35);
+  height:min(24svh,16vw);
+  aspect-ratio:110 / 212;
+  transform-origin:50% 8%;
+  background:url('/handgrip.svg') center / contain no-repeat;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .rail span {animation:sway 1.88s ease-in-out infinite}
+  .rail span:nth-child(2) {animation-delay:-.28s}
+  .rail span:nth-child(3) {animation-delay:-.12s}
+  .rail span:nth-child(4) {animation-delay:-.4s}
+  @keyframes sway {
+    0%,100% {transform:rotate(-9deg)}
+    50% {transform:rotate(9deg)}
+  }
+}
+.seats::before,.seats::after {
+  content:"";
+  position:absolute;
+  bottom:-5%;
+  left:-5%;
+  width:min(35vw,50svh);
+  aspect-ratio:41 / 30;
+  background:url('/seat.svg') center / contain no-repeat;
+}
+.seats::after {left:auto;right:-5%}
+@media(max-aspect-ratio:1/1) {
+  .rail span {height:min(21svh,40vw)}
+  .rail span:last-child {display:none}
+  .seats::before,.seats::after {width:52vw;bottom:-2%}
+}

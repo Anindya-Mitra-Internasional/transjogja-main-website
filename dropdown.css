@@ -1,0 +1,22 @@
+/* Satu baris grid mengikuti tinggi konten, termasuk saat teks membungkus. */
+@media (prefers-reduced-motion:no-preference) {
+  details::details-content {
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    transition:
+      grid-template-rows .42s cubic-bezier(.35,0,.2,1),
+      opacity .34s ease,
+      content-visibility .42s allow-discrete;
+  }
+  details[open]::details-content {
+    grid-template-rows:1fr;
+    opacity:1;
+  }
+  details > .reveal {
+    min-height:0;
+    overflow:clip;
+    overflow-clip-margin:7px;
+  }
+  .trial summary svg {transition:rotate .25s}
+}

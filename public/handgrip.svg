@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 212">
+  <defs>
+    <linearGradient id="belt">
+      <stop stop-color="#101e24"/><stop offset=".18" stop-color="#46595d"/>
+      <stop offset=".32" stop-color="#354952"/><stop offset="1" stop-color="#14242c"/>
+    </linearGradient>
+    <linearGradient id="grip" x2=".28" y2="1">
+      <stop stop-color="#ffd23c"/><stop offset=".38" stop-color="#ffe66d"/>
+      <stop offset=".7" stop-color="#ffae14"/><stop offset="1" stop-color="#ec880d"/>
+    </linearGradient>
+    <path id="loop" d="M43 122Q47 115 55 115Q63 115 67 122L98 176Q106 196 84 199H26Q4 196 12 176Z"/>
+  </defs>
+  <rect x="40" y="3" width="30" height="116" rx="6" fill="url(#belt)" stroke="#152832" stroke-width="3"/>
+  <path stroke="#71868c" stroke-width="2" d="M45 28V88M45 12H65"/>
+  <path fill="#0e222a" d="M40 30H70V34H40Z"/>
+  <g stroke-width="3" stroke="#0f242b" fill="#adc3c8">
+    <circle cx="55" cy="45" r="4.5"/><circle cx="55" cy="93" r="4.5"/>
+  </g>
+  <g fill="none">
+    <use href="#loop" stroke="#4a381e" stroke-width="19"/>
+    <use href="#loop" stroke="url(#grip)" stroke-width="15"/>
+    <path stroke="#fff3a0" stroke-width="3.5" stroke-linecap="round" d="M37 124L8 175M24 195H82Q90 195 93 190"/>
+  </g>
+  <rect x="32" y="104" width="46" height="23" rx="6" fill="url(#belt)" stroke="#142830" stroke-width="3"/>
+  <path stroke="#6a8184" stroke-width="2" d="M37 109H72"/>
+</svg>

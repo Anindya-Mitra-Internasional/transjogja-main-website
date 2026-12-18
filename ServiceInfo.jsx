@@ -3,7 +3,7 @@ import { trialStops } from './trial'
 import { mapUrl } from './routes'
 import { Brand, Icon } from './Icons'
 import { BrandIcon } from './BrandIcon'
-import { baggageSize, cards, childTicket, fares, links, officeAddress, passDurations,
+import { baggageSize, cards, childTicket, fares, links, news, officeAddress, passDurations,
   rupiah, salesStops, transitMinutes } from './service'
 
 export function Trial() {
@@ -11,21 +11,23 @@ export function Trial() {
   const path = inbound ? [...trialStops].reverse() : trialStops
   return <details className="trial">
     <summary><b>L2</b> Arsip uji coba Giwangan – Imogiri <Icon name="expand" /></summary>
-    <p>16 November – 16 Desember 2026 · 05.30–20.30 · Gratis</p>
-    <p>Dua bus listrik Wintrone dan INVI melayani masa uji coba. Belum ada konfirmasi layanan setelah periode tersebut.</p>
-    <div className="switches">
-      <button aria-pressed={!inbound} onClick={() => setInbound(false)}>Ke Imogiri</button>
-      <button aria-pressed={inbound} onClick={() => setInbound(true)}>Ke Giwangan</button>
+    <div className="reveal">
+      <p>16 November – 16 Desember 2026 · 05.30–20.30 · Gratis</p>
+      <p>Dua bus listrik Wintrone dan INVI melayani masa uji coba. Belum ada konfirmasi layanan setelah periode tersebut.</p>
+      <div className="switches">
+        <button aria-pressed={!inbound} onClick={() => setInbound(false)}>Ke Imogiri</button>
+        <button aria-pressed={inbound} onClick={() => setInbound(true)}>Ke Giwangan</button>
+      </div>
+      <ol>
+        {path.map(([name, outward, back]) => {
+          const [lat, lon] = inbound ? back : outward
+          return <li key={name}>
+            <a href={mapUrl({ lat, lon })} target="_blank" rel="noreferrer">{name} <Icon name="external" size={13} /></a>
+          </li>
+        })}
+      </ol>
+      <a className="inline" href="/uji-coba-l2.pdf" target="_blank" rel="noreferrer">Peta uji coba L2 <Icon name="external" size={16} /></a>
     </div>
-    <ol>
-      {path.map(([name, outward, back]) => {
-        const [lat, lon] = inbound ? back : outward
-        return <li key={name}>
-          <a href={mapUrl({ lat, lon })} target="_blank" rel="noreferrer">{name} <Icon name="external" size={13} /></a>
-        </li>
-      })}
-    </ol>
-    <a className="inline" href="/uji-coba-l2.pdf" target="_blank" rel="noreferrer">Peta uji coba L2 <Icon name="external" size={16} /></a>
   </details>
 }
 
@@ -36,7 +38,9 @@ function Panel({ title, icon, id, children }) {
       {title}
       <Icon name="expand" />
     </summary>
-    <div className="panel-body">{children}</div>
+    <div className="reveal">
+      <div className="panel-body">{children}</div>
+    </div>
   </details>
 }
 
@@ -178,6 +182,24 @@ export function Application() {
   </section>
 }
 
+export function News() {
+  return <section id="berita">
+    <div className="wrap split">
+      <h2>Berita</h2>
+      <div>
+        {news.length ? news.map(({ date, title, body }) =>
+          <article key={date + title}>
+            <time dateTime={date}>{new Date(date).toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' })}</time>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ) : <p>Belum ada berita atau pemberitahuan baru.</p>}
+        <Contact className="inline" link={links.instagram}>Ikuti Trans Jogja di Instagram <Icon name="external" size={16} /></Contact>
+      </div>
+    </div>
+  </section>
+}
+
 export function Help() {
   return <section id="bantuan">
     <div className="wrap split">
@@ -222,7 +244,7 @@ export function Footer() {
         </div>
       </div>
       <div className="credit">
-        <p>Data jalur dan halte diadaptasi dari <a href="https://s.id/TransitMapYK" target="_blank" rel="noreferrer">Transport for Yogyakarta</a>, 1 November 2026 · CC BY-SA.</p>
+        <p>PT Anindya Mitra Internasional · Unit Transportasi · © 2026</p>
         <a className="icon-btn" href="#beranda" aria-label="Kembali ke atas"><Icon name="up" /></a>
       </div>
     </div>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 300">
+  <defs>
+    <linearGradient id="shell" x2="0" y2="1">
+      <stop stop-color="#5b7273"/><stop offset=".09" stop-color="#304b50"/><stop offset=".35" stop-color="#132e38"/>
+      <stop offset="1" stop-color="#091f28"/>
+    </linearGradient>
+    <linearGradient id="trim" x2=".16" y2=".95">
+      <stop stop-color="#ffe576"/><stop offset=".48" stop-color="#ffbe25"/><stop offset="1" stop-color="#d98413"/>
+    </linearGradient>
+    <linearGradient id="cushion" x2=".14" y2="1">
+      <stop stop-color="#1b7361"/><stop offset=".4" stop-color="#105349"/><stop offset="1" stop-color="#082f32"/>
+    </linearGradient>
+    <pattern id="weave" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#a5edba" stroke-width="2" d="M0 0Q24 0 24 24Q0 24 0 0ZM24 24Q48 24 48 48Q24 48 24 24ZM24 24Q24 0 48 0Q48 24 24 24ZM24 24Q24 48 0 48Q0 24 24 24Z"/>
+      <circle cx="24" r="2.4" fill="#fdc421"/><circle cy="24" r="2.4" fill="#fdc421"/>
+    </pattern>
+    <path id="pad" d="M23 300L31 136Q36 95 79 95H331Q374 95 379 136L387 300Z"/>
+  </defs>
+  <path fill="url(#shell)" stroke="#10252c" stroke-width="6" fill-rule="evenodd"
+    d="M4 300L13 77Q15 7 81 7H329Q395 7 397 77L406 300Z M131 29H279Q299 29 299 48Q299 65 279 65H131Q111 65 111 48Q111 29 131 29Z"/>
+  <rect x="106" y="24" width="198" height="46" rx="23" fill="none" stroke="url(#trim)" stroke-width="13"/>
+  <path fill="none" stroke="#b0bdb5" stroke-width="4" stroke-linecap="round" d="M27 50Q39 13 84 13H327Q367 13 380 45"/>
+  <use href="#pad" stroke="#062531" stroke-width="8" fill="url(#cushion)"/>
+  <use href="#pad" fill="url(#weave)" opacity=".17"/>
+  <path fill="none" stroke="#68b99c" stroke-width="4" opacity=".6" d="M35 135Q41 99 81 99H329Q367 99 375 136"/>
+</svg>
