@@ -13,8 +13,6 @@ export function Trial() {
   return <details className="trial">
     <summary><b>L2</b> Arsip uji coba Giwangan – Imogiri <Icon name="expand" /></summary>
     <div className="reveal">
-      <p>16 November – 16 Desember 2026 · 05.30–20.30 · Gratis</p>
-      <p>Dua bus listrik Wintrone dan INVI melayani masa uji coba. Belum ada konfirmasi layanan setelah periode tersebut.</p>
       <div className="switches">
         <button aria-pressed={!inbound} onClick={() => setInbound(false)}>Ke Imogiri</button>
         <button aria-pressed={inbound} onClick={() => setInbound(true)}>Ke Giwangan</button>
@@ -75,7 +73,6 @@ export function Services() {
             </tr>
           )}</tbody>
         </table>
-        <p className="fare-note">— Informasi tarif tunai L-1 belum tersedia.</p>
       </div>
       <div id="panduan" className="panels">
         <Panel title="Cara transit" icon="transfer">
