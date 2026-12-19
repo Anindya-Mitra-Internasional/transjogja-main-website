@@ -2,9 +2,11 @@
 
 Situs informasi penumpang Trans Jogja dengan pencarian jalur dan halte, tarif, panduan transit, berita, serta panorama interaktif Yogyakarta. Dibangun dengan React dan Vite.
 
-[Instalasi](#instalasi) · [Konten](docs/KONTEN.md) · [Deployment](docs/DEPLOYMENT.md) · [Kontribusi](CONTRIBUTING.md) · [Riwayat perubahan](CHANGELOG.md)
+[Instalasi](#instalasi) · [Konten](docs/KONTEN.md) · [CMS FIMO](docs/CMS-FIMO.md) · [Deployment](docs/DEPLOYMENT.md) · [Kontribusi](CONTRIBUTING.md) · [Riwayat perubahan](CHANGELOG.md)
 
 ![Beranda Trans Jogja dengan bus di depan Candi Prambanan](docs/images/beranda.png)
+
+> **Status: v1.0 (19 Desember 2026)** — animasi bus, layanan & tarif, pencarian rute/halte, galeri carousel, berita, komersial, career, profil & sejarah. Berita dan tarif tersambung ke CMS FIMO; statistik kunjungan agregat tercatat di FIMO. Staging: https://transjogja-website-staging.andhikafebry14-17b.workers.dev — target resmi `transjogja.anindya.co.id`.
 
 ## Apa yang bisa dilakukan penumpang?
 

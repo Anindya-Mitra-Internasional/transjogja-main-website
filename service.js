@@ -55,10 +55,8 @@ export const links = {
   lost: { icon: 'bag', label: 'Cek barang tertinggal', href: 'https://drive.google.com/drive/folders/1jZbkoQBfBBKuUPXAUBcPx5wXmcVH1_md' },
   whatsapp: { icon: 'whatsapp', label: 'WhatsApp · ' + displayNumber, href: 'https://wa.me/' + number },
   sms: { icon: 'message', label: 'SMS · ' + displayNumber, href: 'sms:+' + number },
-  feedback: email('transjogja@anindya.co.id'),
-  office: [phone('0274-451034'), phone('0274-451035'), email('sekretariat@anindya.co.id'), email('pt.anindya@gmail.com')],
+  office: [phone('0274-451034'), phone('0274-451035'), email('sekretariat@anindya.co.id')],
   instagram: { icon: 'instagram', label: '@transjogja_official', href: 'https://www.instagram.com/transjogja_official/' },
-  website: { icon: 'globe', label: 'Trans Jogja', href: 'https://transjogja.anindya.co.id/' },
   company: { icon: 'globe', label: 'PT Anindya Mitra Internasional', href: 'https://anindya.co.id/' },
 }
 

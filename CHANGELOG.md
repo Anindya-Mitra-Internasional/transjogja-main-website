@@ -1,5 +1,11 @@
 # Riwayat perubahan
 
+## 1.0.0 — 19 Desember 2026
+
+- Rilis pertama: animasi bus, layanan/tarif, rute/halte, galeri carousel, berita, komersial, career, profil/sejarah (termasuk 2025–2026).
+- Sambungan CMS FIMO: snapshot berita/tarif + statistik agregat.
+- Dokumentasi pemasangan, deployment, dan rencana CMS untuk vendor.
+
 Daftar ini mengikuti commit di `main`. Tanggal publikasi di server dikelola terpisah.
 
 | Commit | Perubahan |

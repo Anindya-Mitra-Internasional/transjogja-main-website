@@ -157,7 +157,7 @@ export function Application() {
   return <section id="aplikasi">
     <div className="wrap download">
       <div>
-        <h2>Aplikasi Trans Jogja</h2>
+          <h2><img src="/mark.svg" width="47" height="47" alt="" />Aplikasi Trans Jogja</h2>
         <p>Cari bus terdekat, cek halte yang dilewati, dan pantau estimasi kedatangan lewat aplikasi resmi Trans Jogja.</p>
         <div className="stores">
           {[links.play, links.apple].map(link =>
@@ -167,9 +167,9 @@ export function Application() {
           )}
         </div>
       </div>
-      <div className="app-scene" aria-hidden="true">
-        <img src="/panorama.svg" loading="lazy" width="5400" height="600" alt="" />
-        <img src="/coach.svg" loading="lazy" width="1200" height="440" alt="" />
+        <div className="app-phone">
+          <img src="/media/aplikasi.png" loading="lazy" width="804" height="1125"
+            alt="Beranda aplikasi Trans Jogja dengan pencarian halte dan menu layanan" />
       </div>
     </div>
   </section>
@@ -209,7 +209,6 @@ export function Help() {
         <h3>Pengaduan, kritik, dan saran</h3>
         <Contact link={links.whatsapp} />
         <Contact link={links.sms} />
-        <Contact link={links.feedback} />
       </div>
     </div>
   </section>
@@ -224,7 +223,6 @@ export function Footer() {
           <h3>Layanan penumpang</h3>
           <Contact link={links.whatsapp} />
           <Contact link={links.sms} />
-          <Contact link={links.feedback} />
           <Contact link={links.instagram} />
         </div>
         <div>
@@ -234,7 +232,6 @@ export function Footer() {
         </div>
         <div>
           <h3>Situs resmi</h3>
-          <Contact link={links.website} />
           <Contact link={links.company} />
           <h3>Alamat kantor</h3>
           <p>{officeAddress}</p>
