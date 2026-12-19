@@ -5,7 +5,7 @@ const API = import.meta.env.VITE_CMS_API_URL || 'https://staging-fimo.garulangit
 let snapshotPromise = null
 export function loadSnapshot() {
   snapshotPromise ??= fetch(API + '/snapshot')
-    .then(r => (r.ok ? r.json() : null))
+    .then(r => (r.ok ? r.json() : null)).then(snap => (snap && Array.isArray(snap.data) && snap.data.every(x => x && typeof x.kind === 'string' && x.body && typeof x.body === 'object') ? snap : null))
     .catch(() => null)
   return snapshotPromise
 }
@@ -45,5 +45,10 @@ export function startTracking() {
     if (a.href.includes('peta-jaringan')) track('feature_click', 'map')
     else if (/play\.google|apps\.apple/.test(a.href)) track('feature_click', 'app')
   })
-  document.addEventListener('submit', () => track('route_search', 'routes'), true)
+  let searchTimer
+  document.addEventListener('input', e => {
+    if (!e.target.matches?.('input[type="search"], input[placeholder*="halte" i], input[placeholder*="jalur" i]')) return
+    clearTimeout(searchTimer)
+    searchTimer = setTimeout(() => { if (e.target.value.trim().length >= 2) track('route_search', 'routes') }, 1200)
+  }, true)
 }
