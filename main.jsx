@@ -1,5 +1,6 @@
 import { Commercial } from './Commercial'
 import { Career } from './Career'
+import { Gallery } from './Gallery'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Scenery } from './Scenery'
@@ -196,6 +197,7 @@ function App() {
       <Journey selection={selection} select={select} query={query} setQuery={setQuery}>
         <Trial />
       </Journey>
+      <Gallery />
       <News />
       <Commercial />
       <Career />
@@ -216,6 +218,8 @@ function App() {
                   <p><strong>2020–2022</strong> · Jumlah bus dan jam layanan menyesuaikan kondisi pandemi.</p>
                   <p><strong>2023</strong> · Pengembangan trayek menjangkau Godean, Pakem, dan Palbapang.</p>
                   <p><strong>2024</strong> · Trans Jogja meluncurkan jalur 1C.</p>
+                  <p><strong>2025</strong> · Jalur 1C dihapus, kembali mengoperasikan 1A, 2A, dan 12.</p>
+                  <p><strong>2026</strong> · Uji coba bus listrik 2 unit trayek Jombor–Malioboro.</p>
                 </>}
                 {id === 'visi' && <>
                   <img className="about-photo" loading="lazy" src="/media/peta.webp" alt="Penumpang membaca peta jaringan Trans Jogja" />
