@@ -1,4 +1,5 @@
 import { Commercial } from './Commercial'
+import { Career } from './Career'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Scenery } from './Scenery'
@@ -9,6 +10,8 @@ import './style.css'
 import './scene.css'
 import './service.css'
 import './dropdown.css'
+import { startTracking } from './cms'
+startTracking()
 
 function ThemeSwitch() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme)
@@ -42,7 +45,7 @@ function ThemeSwitch() {
 
 const tabs = [
   ['beranda', 'Beranda'], ['layanan', 'Layanan'], ['jalur', 'Rute'],
-  ['berita', 'Berita'], ['komersial', 'Komersial'],
+  ['berita', 'Berita'], ['komersial', 'Komersial'], ['career', 'Career'],
 ]
 const profile = [
   ['profil', 'Profil Perusahaan'], ['sejarah', 'Sejarah'], ['visi', 'Visi Misi'],
@@ -195,6 +198,7 @@ function App() {
       </Journey>
       <News />
       <Commercial />
+      <Career />
       <section id="tentang">
         <div className="wrap split">
           <h2>Tentang Trans Jogja</h2>

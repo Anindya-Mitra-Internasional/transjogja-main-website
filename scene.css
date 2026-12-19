@@ -113,7 +113,7 @@ h1 svg {position:absolute;color:var(--gold);width:49%;bottom:-.24em;right:-1%;ro
   .intro,.arrival,.cta {transition:none}
   .cta:hover,.arrival a:hover {transform:none}
 }
-@media(max-height:860px) and (orientation:landscape) {
+@media(max-height:980px) and (orientation:landscape) {
   .intro,.arrival {padding:10px 0}
   .intro p {margin:4svh 0 2.5svh}
   .frame {height:clamp(min(27vw,32svh), min(52svh, 33.3333vw), 100svh - var(--top) - 256px)}
