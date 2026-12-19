@@ -10,6 +10,8 @@ import './style.css'
 import './scene.css'
 import './service.css'
 import './dropdown.css'
+import { startTracking } from './cms'
+startTracking()
 
 function ThemeSwitch() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme)

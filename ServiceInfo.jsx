@@ -3,7 +3,8 @@ import { trialStops } from './trial'
 import { mapUrl } from './routes'
 import { Brand, Icon } from './Icons'
 import { BrandIcon } from './BrandIcon'
-import { baggageSize, cards, childTicket, fares, links, news, officeAddress, passDurations,
+import { useCmsItems } from './cms'
+import { baggageSize, cards, childTicket, fares as fallbackFares, links, news as fallbackNews, officeAddress, passDurations,
   rupiah, salesStops, transitMinutes } from './service'
 
 export function Trial() {
@@ -50,6 +51,7 @@ function CardImage({ card, decorative = false }) {
 }
 
 export function Services() {
+  const fares = useCmsItems('fare', fallbackFares, x => x.body)
   return <section id="layanan" aria-labelledby="judul-layanan">
     <div className="wrap" id="info">
       <div className="service-intro">
@@ -177,6 +179,7 @@ export function Application() {
 }
 
 export function News() {
+  const news = useCmsItems('news', fallbackNews, x => ({ ...x.body, date: x.body.date || undefined }))
   return <section id="berita">
     <div className="wrap bulletin">
       <h2>Berita</h2>
