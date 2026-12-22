@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        - VITE_CMS_API_URL=${VITE_CMS_API_URL}
+    image: transjogja-web:dev
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
