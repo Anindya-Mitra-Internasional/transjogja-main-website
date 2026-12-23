@@ -1,0 +1,130 @@
+name: Trans Jogja Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    name: Build and Package Release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      VITE_CMS_API_URL: https://transjogja.anindya.co.id
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+
+      - name: Build Production Image
+        run: |
+          set -euo pipefail
+
+          docker build \
+            --build-arg VITE_CMS_API_URL="$VITE_CMS_API_URL" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            --label org.opencontainers.image.source="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            -t "transjogja-web:$GITHUB_SHA" .
+
+      - name: Validate Production Image
+        run: |
+          set -euo pipefail
+
+          trap 'docker logs transjogja-release-ci || true; docker rm -f transjogja-release-ci || true' EXIT
+
+          docker run -d \
+            --name transjogja-release-ci \
+            -p 127.0.0.1:18080:80 \
+            "transjogja-web:$GITHUB_SHA"
+
+          docker exec transjogja-release-ci nginx -t
+
+          curl --fail --silent --show-error \
+            --retry 10 \
+            --retry-all-errors \
+            --retry-delay 1 \
+            --max-time 5 \
+            --retry-max-time 45 \
+            http://127.0.0.1:18080/ \
+            -o /tmp/transjogja-home.html
+
+          test -s /tmp/transjogja-home.html
+
+          STATUS=$(curl -sS -o /dev/null \
+            -w '%{http_code}' \
+            http://127.0.0.1:18080/assets/__missing__.js)
+
+          test "$STATUS" = "404"
+
+          echo "RELEASE HTTP VALIDATION: PASSED"
+
+      - name: Package Docker Image
+        run: |
+          set -euo pipefail
+
+          mkdir -p release
+
+          IMAGE="transjogja-web:$GITHUB_SHA"
+
+          docker image save "$IMAGE" \
+            | gzip -n > release/transjogja-image.tar.gz
+
+          IMAGE_ID=$(docker image inspect \
+            --format '{{.Id}}' "$IMAGE")
+
+          ARCH=$(docker image inspect \
+            --format '{{.Architecture}}' "$IMAGE")
+
+          jq -n \
+            --arg repository "$GITHUB_REPOSITORY" \
+            --arg revision "$GITHUB_SHA" \
+            --arg run_id "$GITHUB_RUN_ID" \
+            --arg image "$IMAGE" \
+            --arg image_id "$IMAGE_ID" \
+            --arg architecture "$ARCH" \
+            --arg api "$VITE_CMS_API_URL" \
+            '{
+              schema_version: 1,
+              application: "transjogja-main-website",
+              repository: $repository,
+              revision: $revision,
+              run_id: $run_id,
+              image: $image,
+              image_id: $image_id,
+              architecture: $architecture,
+              cms_api_url: $api
+            }' > release/release.json
+
+          cd release
+
+          gzip -t transjogja-image.tar.gz
+
+          sha256sum \
+            transjogja-image.tar.gz \
+            release.json > SHA256SUMS
+
+          sha256sum -c SHA256SUMS
+
+      - name: Upload Release Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: transjogja-release-${{ github.sha }}
+          path: |
+            release/transjogja-image.tar.gz
+            release/release.json
+            release/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
