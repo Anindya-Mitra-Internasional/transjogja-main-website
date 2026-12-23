@@ -1,0 +1,61 @@
+name: Trans Jogja CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validation:
+    name: Build, Test and Validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          persist-credentials: false
+
+      - name: Build and Test Docker Image
+        run: |
+          docker build \
+            --build-arg VITE_CMS_API_URL=https://example.invalid \
+            -t transjogja-web:ci .
+
+      - name: Validate Nginx and HTTP Response
+        run: |
+          set -euo pipefail
+
+          docker run -d \
+            --name transjogja-ci \
+            -p 127.0.0.1:18080:80 \
+            transjogja-web:ci
+
+          trap 'docker logs transjogja-ci || true; docker rm -f transjogja-ci || true' EXIT
+
+          docker exec transjogja-ci nginx -t
+
+          curl --fail --silent --show-error \
+            --retry 10 --retry-all-errors --max-time 5 --retry-max-time 45 \
+            --retry-delay 1 \
+            http://127.0.0.1:18080/ \
+            -o /tmp/transjogja-home.html
+
+          test -s /tmp/transjogja-home.html
+
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' \
+            http://127.0.0.1:18080/assets/nonexistent.js)
+
+          test "$STATUS" = "404"
+
+          echo "WEB VALIDATION: PASSED"
