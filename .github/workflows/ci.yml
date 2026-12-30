@@ -28,7 +28,7 @@ jobs:
 
       - name: Build and Test Docker Image
         run: |
-          docker build \
+          docker build --pull --no-cache \
             --build-arg VITE_CMS_API_URL=https://example.invalid \
             -t transjogja-web:ci .
 
