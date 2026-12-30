@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
 
     env:
-      VITE_CMS_API_URL: https://transjogja.anindya.co.id
+      VITE_CMS_API_URL: https://transjogja.anindya.co.id/api/public/cms
 
     steps:
       - name: Checkout Repository
@@ -118,7 +118,7 @@ jobs:
           sha256sum -c SHA256SUMS
 
       - name: Upload Release Artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: transjogja-release-${{ github.sha }}
           path: |
